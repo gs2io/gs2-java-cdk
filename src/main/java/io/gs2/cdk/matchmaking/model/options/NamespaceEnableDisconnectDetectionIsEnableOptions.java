@@ -24,6 +24,7 @@ import io.gs2.cdk.matchmaking.model.enums.NamespaceEnableDisconnectDetection;
 import io.gs2.cdk.matchmaking.model.enums.NamespaceCreateGatheringTriggerType;
 import io.gs2.cdk.matchmaking.model.enums.NamespaceCompleteMatchmakingTriggerType;
 import io.gs2.cdk.matchmaking.model.enums.NamespaceEnableCollaborateSeasonRating;
+import io.gs2.cdk.matchmaking.model.enums.NamespaceEnableCollaborateChat;
 
 import java.util.HashMap;
 import java.util.Map;

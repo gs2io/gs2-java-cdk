@@ -19,6 +19,7 @@ import io.gs2.cdk.guild.model.TransactionSettingV2;
 import io.gs2.cdk.core.model.NotificationSetting;
 import io.gs2.cdk.core.model.ScriptSetting;
 import io.gs2.cdk.core.model.LogSetting;
+import io.gs2.cdk.guild.model.enums.NamespaceEnableCollaborateChat;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -44,6 +45,8 @@ public class NamespaceOptions {
     public ScriptSetting leaveGuildScript;
     public ScriptSetting changeRoleScript;
     public ScriptSetting deleteGuildScript;
+    public NamespaceEnableCollaborateChat enableCollaborateChat;
+    public String collaborateChatNamespaceId;
     public LogSetting logSetting;
     
     public NamespaceOptions withDescription(
@@ -162,6 +165,20 @@ public class NamespaceOptions {
         ScriptSetting deleteGuildScript
     ) {
         this.deleteGuildScript = deleteGuildScript;
+        return this;
+    }
+    
+    public NamespaceOptions withEnableCollaborateChat(
+        NamespaceEnableCollaborateChat enableCollaborateChat
+    ) {
+        this.enableCollaborateChat = enableCollaborateChat;
+        return this;
+    }
+    
+    public NamespaceOptions withCollaborateChatNamespaceId(
+        String collaborateChatNamespaceId
+    ) {
+        this.collaborateChatNamespaceId = collaborateChatNamespaceId;
         return this;
     }
     

@@ -27,6 +27,7 @@ import io.gs2.cdk.core.model.LogSetting;
 import io.gs2.cdk.guild.ref.NamespaceRef;
 import io.gs2.cdk.guild.model.CurrentMasterData;
 import io.gs2.cdk.guild.model.GuildModel;
+import io.gs2.cdk.guild.model.enums.NamespaceEnableCollaborateChat;
 
 import io.gs2.cdk.guild.model.options.NamespaceOptions;
 
@@ -56,6 +57,8 @@ public class Namespace extends CdkResource {
     private ScriptSetting leaveGuildScript = null;
     private ScriptSetting changeRoleScript = null;
     private ScriptSetting deleteGuildScript = null;
+    private NamespaceEnableCollaborateChat enableCollaborateChat = null;
+    private String collaborateChatNamespaceId = null;
     private LogSetting logSetting = null;
 
     public Namespace(
@@ -86,6 +89,8 @@ public class Namespace extends CdkResource {
         this.leaveGuildScript = options.leaveGuildScript;
         this.changeRoleScript = options.changeRoleScript;
         this.deleteGuildScript = options.deleteGuildScript;
+        this.enableCollaborateChat = options.enableCollaborateChat;
+        this.collaborateChatNamespaceId = options.collaborateChatNamespaceId;
         this.logSetting = options.logSetting;
         stack.addResource(
             this
@@ -190,6 +195,12 @@ public class Namespace extends CdkResource {
         if (this.deleteGuildScript != null) {
             properties.put("DeleteGuildScript", this.deleteGuildScript.properties(
             ));
+        }
+        if (this.enableCollaborateChat != null) {
+            properties.put("EnableCollaborateChat", this.enableCollaborateChat);
+        }
+        if (this.collaborateChatNamespaceId != null) {
+            properties.put("CollaborateChatNamespaceId", this.collaborateChatNamespaceId);
         }
         if (this.logSetting != null) {
             properties.put("LogSetting", this.logSetting.properties(

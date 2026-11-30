@@ -23,6 +23,7 @@ import io.gs2.cdk.matchmaking.model.enums.NamespaceEnableDisconnectDetection;
 import io.gs2.cdk.matchmaking.model.enums.NamespaceCreateGatheringTriggerType;
 import io.gs2.cdk.matchmaking.model.enums.NamespaceCompleteMatchmakingTriggerType;
 import io.gs2.cdk.matchmaking.model.enums.NamespaceEnableCollaborateSeasonRating;
+import io.gs2.cdk.matchmaking.model.enums.NamespaceEnableCollaborateChat;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -46,6 +47,8 @@ public class NamespaceOptions {
     public NamespaceEnableCollaborateSeasonRating enableCollaborateSeasonRating;
     public String collaborateSeasonRatingNamespaceId;
     public Integer collaborateSeasonRatingTtl;
+    public NamespaceEnableCollaborateChat enableCollaborateChat;
+    public String collaborateChatNamespaceId;
     public ScriptSetting changeRatingScript;
     public NotificationSetting joinNotification;
     public NotificationSetting leaveNotification;
@@ -155,6 +158,20 @@ public class NamespaceOptions {
         Integer collaborateSeasonRatingTtl
     ) {
         this.collaborateSeasonRatingTtl = collaborateSeasonRatingTtl;
+        return this;
+    }
+    
+    public NamespaceOptions withEnableCollaborateChat(
+        NamespaceEnableCollaborateChat enableCollaborateChat
+    ) {
+        this.enableCollaborateChat = enableCollaborateChat;
+        return this;
+    }
+    
+    public NamespaceOptions withCollaborateChatNamespaceId(
+        String collaborateChatNamespaceId
+    ) {
+        this.collaborateChatNamespaceId = collaborateChatNamespaceId;
         return this;
     }
     

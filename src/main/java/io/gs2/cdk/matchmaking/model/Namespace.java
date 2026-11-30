@@ -32,6 +32,7 @@ import io.gs2.cdk.matchmaking.model.enums.NamespaceEnableDisconnectDetection;
 import io.gs2.cdk.matchmaking.model.enums.NamespaceCreateGatheringTriggerType;
 import io.gs2.cdk.matchmaking.model.enums.NamespaceCompleteMatchmakingTriggerType;
 import io.gs2.cdk.matchmaking.model.enums.NamespaceEnableCollaborateSeasonRating;
+import io.gs2.cdk.matchmaking.model.enums.NamespaceEnableCollaborateChat;
 
 import io.gs2.cdk.matchmaking.model.options.NamespaceOptions;
 
@@ -59,6 +60,8 @@ public class Namespace extends CdkResource {
     private NamespaceEnableCollaborateSeasonRating enableCollaborateSeasonRating = null;
     private String collaborateSeasonRatingNamespaceId = null;
     private Integer collaborateSeasonRatingTtl = null;
+    private NamespaceEnableCollaborateChat enableCollaborateChat = null;
+    private String collaborateChatNamespaceId = null;
     private ScriptSetting changeRatingScript = null;
     private NotificationSetting joinNotification = null;
     private NotificationSetting leaveNotification = null;
@@ -92,6 +95,8 @@ public class Namespace extends CdkResource {
         this.enableCollaborateSeasonRating = options.enableCollaborateSeasonRating;
         this.collaborateSeasonRatingNamespaceId = options.collaborateSeasonRatingNamespaceId;
         this.collaborateSeasonRatingTtl = options.collaborateSeasonRatingTtl;
+        this.enableCollaborateChat = options.enableCollaborateChat;
+        this.collaborateChatNamespaceId = options.collaborateChatNamespaceId;
         this.changeRatingScript = options.changeRatingScript;
         this.joinNotification = options.joinNotification;
         this.leaveNotification = options.leaveNotification;
@@ -182,6 +187,12 @@ public class Namespace extends CdkResource {
         }
         if (this.collaborateSeasonRatingTtl != null) {
             properties.put("CollaborateSeasonRatingTtl", this.collaborateSeasonRatingTtl);
+        }
+        if (this.enableCollaborateChat != null) {
+            properties.put("EnableCollaborateChat", this.enableCollaborateChat);
+        }
+        if (this.collaborateChatNamespaceId != null) {
+            properties.put("CollaborateChatNamespaceId", this.collaborateChatNamespaceId);
         }
         if (this.changeRatingScript != null) {
             properties.put("ChangeRatingScript", this.changeRatingScript.properties(
