@@ -15,6 +15,7 @@
  */
 package io.gs2.cdk.formation.model.options;
 import io.gs2.cdk.formation.model.SlotModel;
+import io.gs2.cdk.formation.model.enums.FormModelEnableUniquePropertyId;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -23,11 +24,19 @@ import java.util.stream.Collectors;
 
 public class FormModelOptions {
     public String metadata;
+    public String uniquePropertyIdRegex;
     
     public FormModelOptions withMetadata(
         String metadata
     ) {
         this.metadata = metadata;
+        return this;
+    }
+    
+    public FormModelOptions withUniquePropertyIdRegex(
+        String uniquePropertyIdRegex
+    ) {
+        this.uniquePropertyIdRegex = uniquePropertyIdRegex;
         return this;
     }
 }
