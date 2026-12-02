@@ -26,6 +26,7 @@ import java.util.stream.Collectors;
 public class GradeModelOptions {
     public String metadata;
     public List<DefaultGradeModel> defaultGrades;
+    public String acquireExperienceSuffix;
     public List<AcquireActionRate> acquireActionRates;
     
     public GradeModelOptions withMetadata(
@@ -39,6 +40,13 @@ public class GradeModelOptions {
         List<DefaultGradeModel> defaultGrades
     ) {
         this.defaultGrades = defaultGrades;
+        return this;
+    }
+    
+    public GradeModelOptions withAcquireExperienceSuffix(
+        String acquireExperienceSuffix
+    ) {
+        this.acquireExperienceSuffix = acquireExperienceSuffix;
         return this;
     }
     

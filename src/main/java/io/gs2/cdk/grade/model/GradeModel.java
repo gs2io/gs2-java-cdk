@@ -29,6 +29,7 @@ public class GradeModel {
     private List<GradeEntryModel> gradeEntries;
     private String metadata = null;
     private List<DefaultGradeModel> defaultGrades = null;
+    private String acquireExperienceSuffix = null;
     private List<AcquireActionRate> acquireActionRates = null;
 
     public GradeModel(
@@ -42,6 +43,7 @@ public class GradeModel {
         this.gradeEntries = gradeEntries;
         this.metadata = options.metadata;
         this.defaultGrades = options.defaultGrades;
+        this.acquireExperienceSuffix = options.acquireExperienceSuffix;
         this.acquireActionRates = options.acquireActionRates;
     }
     public GradeModel(
@@ -70,6 +72,9 @@ public class GradeModel {
         }
         if (this.experienceModelId != null) {
             properties.put("experienceModelId", this.experienceModelId);
+        }
+        if (this.acquireExperienceSuffix != null) {
+            properties.put("acquireExperienceSuffix", this.acquireExperienceSuffix);
         }
         if (this.gradeEntries != null) {
             properties.put("gradeEntries", this.gradeEntries.stream().map(v -> v.properties(
