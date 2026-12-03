@@ -33,6 +33,7 @@ public class MultiplyAcquireActionsByUserId extends AcquireAction {
         String rateName,
         List<AcquireAction> acquireActions,
         Float baseRate,
+        Boolean useEffectiveRank,
         String userId
     ) {
         super(
@@ -45,6 +46,7 @@ public class MultiplyAcquireActionsByUserId extends AcquireAction {
                     put("rateName", rateName);
                     put("acquireActions", acquireActions);
                     put("baseRate", baseRate);
+                    put("useEffectiveRank", useEffectiveRank);
                     put("userId", userId);
                 }
             }

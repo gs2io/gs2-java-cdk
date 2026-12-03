@@ -24,8 +24,11 @@ import io.gs2.cdk.experience.stampSheet.AddRankCapByUserId;
 import io.gs2.cdk.experience.stampSheet.SetRankCapByUserId;
 import io.gs2.cdk.experience.stampSheet.MultiplyAcquireActionsByUserId;
 import io.gs2.cdk.core.model.AcquireAction;
+import io.gs2.cdk.experience.stampSheet.AddLevelSyncCapacityByUserId;
+import io.gs2.cdk.experience.stampSheet.SetLevelSyncCapacityByUserId;
 import io.gs2.cdk.experience.stampSheet.SubExperienceByUserId;
 import io.gs2.cdk.experience.stampSheet.SubRankCapByUserId;
+import io.gs2.cdk.experience.stampSheet.SubLevelSyncCapacityByUserId;
 import io.gs2.cdk.experience.stampSheet.VerifyRankByUserId;
 import io.gs2.cdk.experience.stampSheet.VerifyRankCapByUserId;
 import java.util.Arrays;
@@ -180,6 +183,7 @@ public class NamespaceRef {
         String rateName,
         List<AcquireAction> acquireActions,
         Float baseRate,
+        Boolean useEffectiveRank,
         String userId
     ) {
         return (new MultiplyAcquireActionsByUserId(
@@ -189,6 +193,7 @@ public class NamespaceRef {
             rateName,
             acquireActions,
             baseRate,
+            useEffectiveRank,
             userId
         ));
     }
@@ -199,7 +204,8 @@ public class NamespaceRef {
         String propertyId,
         String rateName,
         List<AcquireAction> acquireActions,
-        Float baseRate
+        Float baseRate,
+        Boolean useEffectiveRank
     ) {
         return (new MultiplyAcquireActionsByUserId(
             this.namespaceName,
@@ -208,6 +214,59 @@ public class NamespaceRef {
             rateName,
             acquireActions,
             baseRate,
+            useEffectiveRank,
+            "#{userId}"
+        ));
+    }
+
+    public AddLevelSyncCapacityByUserId addLevelSyncCapacity(
+        String experienceName,
+        Integer capacity,
+        String userId
+    ) {
+        return (new AddLevelSyncCapacityByUserId(
+            this.namespaceName,
+            experienceName,
+            capacity,
+            userId
+        ));
+    }
+
+
+    public AddLevelSyncCapacityByUserId addLevelSyncCapacity(
+        String experienceName,
+        Integer capacity
+    ) {
+        return (new AddLevelSyncCapacityByUserId(
+            this.namespaceName,
+            experienceName,
+            capacity,
+            "#{userId}"
+        ));
+    }
+
+    public SetLevelSyncCapacityByUserId setLevelSyncCapacity(
+        String experienceName,
+        Integer capacity,
+        String userId
+    ) {
+        return (new SetLevelSyncCapacityByUserId(
+            this.namespaceName,
+            experienceName,
+            capacity,
+            userId
+        ));
+    }
+
+
+    public SetLevelSyncCapacityByUserId setLevelSyncCapacity(
+        String experienceName,
+        Integer capacity
+    ) {
+        return (new SetLevelSyncCapacityByUserId(
+            this.namespaceName,
+            experienceName,
+            capacity,
             "#{userId}"
         ));
     }
@@ -272,12 +331,39 @@ public class NamespaceRef {
         ));
     }
 
+    public SubLevelSyncCapacityByUserId subLevelSyncCapacity(
+        String experienceName,
+        Integer capacity,
+        String userId
+    ) {
+        return (new SubLevelSyncCapacityByUserId(
+            this.namespaceName,
+            experienceName,
+            capacity,
+            userId
+        ));
+    }
+
+
+    public SubLevelSyncCapacityByUserId subLevelSyncCapacity(
+        String experienceName,
+        Integer capacity
+    ) {
+        return (new SubLevelSyncCapacityByUserId(
+            this.namespaceName,
+            experienceName,
+            capacity,
+            "#{userId}"
+        ));
+    }
+
     public VerifyRankByUserId verifyRank(
         String experienceName,
         String verifyType,
         String propertyId,
         Long rankValue,
         Boolean multiplyValueSpecifyingQuantity,
+        Boolean useEffectiveRank,
         String userId
     ) {
         return (new VerifyRankByUserId(
@@ -287,6 +373,7 @@ public class NamespaceRef {
             propertyId,
             rankValue,
             multiplyValueSpecifyingQuantity,
+            useEffectiveRank,
             userId
         ));
     }
@@ -297,7 +384,8 @@ public class NamespaceRef {
         String verifyType,
         String propertyId,
         Long rankValue,
-        Boolean multiplyValueSpecifyingQuantity
+        Boolean multiplyValueSpecifyingQuantity,
+        Boolean useEffectiveRank
     ) {
         return (new VerifyRankByUserId(
             this.namespaceName,
@@ -306,6 +394,7 @@ public class NamespaceRef {
             propertyId,
             rankValue,
             multiplyValueSpecifyingQuantity,
+            useEffectiveRank,
             "#{userId}"
         ));
     }

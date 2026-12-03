@@ -15,6 +15,7 @@
  */
 package io.gs2.cdk.experience.model;
 import io.gs2.cdk.experience.model.Threshold;
+import io.gs2.cdk.experience.model.LevelSyncSetting;
 import io.gs2.cdk.experience.model.AcquireActionRate;
 import io.gs2.cdk.experience.model.options.ExperienceModelOptions;
 import java.util.HashMap;
@@ -29,6 +30,7 @@ public class ExperienceModel {
     private Long maxRankCap;
     private Threshold rankThreshold;
     private String metadata = null;
+    private LevelSyncSetting levelSync = null;
     private List<AcquireActionRate> acquireActionRates = null;
 
     public ExperienceModel(
@@ -45,6 +47,7 @@ public class ExperienceModel {
         this.maxRankCap = maxRankCap;
         this.rankThreshold = rankThreshold;
         this.metadata = options.metadata;
+        this.levelSync = options.levelSync;
         this.acquireActionRates = options.acquireActionRates;
     }
     public ExperienceModel(
@@ -82,6 +85,10 @@ public class ExperienceModel {
         }
         if (this.rankThreshold != null) {
             properties.put("rankThreshold", this.rankThreshold.properties(
+            ));
+        }
+        if (this.levelSync != null) {
+            properties.put("levelSync", this.levelSync.properties(
             ));
         }
         if (this.acquireActionRates != null) {

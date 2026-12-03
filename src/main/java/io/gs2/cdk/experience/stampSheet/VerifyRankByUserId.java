@@ -33,6 +33,7 @@ public class VerifyRankByUserId extends VerifyAction {
         String propertyId,
         Long rankValue,
         Boolean multiplyValueSpecifyingQuantity,
+        Boolean useEffectiveRank,
         String userId
     ) {
         super(
@@ -45,6 +46,7 @@ public class VerifyRankByUserId extends VerifyAction {
                     put("propertyId", propertyId);
                     put("rankValue", rankValue);
                     put("multiplyValueSpecifyingQuantity", multiplyValueSpecifyingQuantity);
+                    put("useEffectiveRank", useEffectiveRank);
                     put("userId", userId);
                 }
             }

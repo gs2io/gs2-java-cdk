@@ -15,6 +15,7 @@
  */
 package io.gs2.cdk.experience.model.options;
 import io.gs2.cdk.experience.model.Threshold;
+import io.gs2.cdk.experience.model.LevelSyncSetting;
 import io.gs2.cdk.experience.model.AcquireActionRate;
 
 import java.util.HashMap;
@@ -24,12 +25,20 @@ import java.util.stream.Collectors;
 
 public class ExperienceModelOptions {
     public String metadata;
+    public LevelSyncSetting levelSync;
     public List<AcquireActionRate> acquireActionRates;
     
     public ExperienceModelOptions withMetadata(
         String metadata
     ) {
         this.metadata = metadata;
+        return this;
+    }
+    
+    public ExperienceModelOptions withLevelSync(
+        LevelSyncSetting levelSync
+    ) {
+        this.levelSync = levelSync;
         return this;
     }
     
