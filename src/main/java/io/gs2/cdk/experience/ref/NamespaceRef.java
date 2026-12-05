@@ -58,6 +58,7 @@ public class NamespaceRef {
         String propertyId,
         Long experienceValue,
         Boolean truncateExperienceWhenRankUp,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new AddExperienceByUserId(
@@ -66,6 +67,7 @@ public class NamespaceRef {
             propertyId,
             experienceValue,
             truncateExperienceWhenRankUp,
+            ignoreBuff,
             userId
         ));
     }
@@ -75,7 +77,8 @@ public class NamespaceRef {
         String experienceName,
         String propertyId,
         Long experienceValue,
-        Boolean truncateExperienceWhenRankUp
+        Boolean truncateExperienceWhenRankUp,
+        Boolean ignoreBuff
     ) {
         return (new AddExperienceByUserId(
             this.namespaceName,
@@ -83,6 +86,7 @@ public class NamespaceRef {
             propertyId,
             experienceValue,
             truncateExperienceWhenRankUp,
+            ignoreBuff,
             "#{userId}"
         ));
     }
@@ -275,6 +279,7 @@ public class NamespaceRef {
         String experienceName,
         String propertyId,
         Long experienceValue,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new SubExperienceByUserId(
@@ -282,6 +287,7 @@ public class NamespaceRef {
             experienceName,
             propertyId,
             experienceValue,
+            ignoreBuff,
             userId
         ));
     }
@@ -290,13 +296,15 @@ public class NamespaceRef {
     public SubExperienceByUserId subExperience(
         String experienceName,
         String propertyId,
-        Long experienceValue
+        Long experienceValue,
+        Boolean ignoreBuff
     ) {
         return (new SubExperienceByUserId(
             this.namespaceName,
             experienceName,
             propertyId,
             experienceValue,
+            ignoreBuff,
             "#{userId}"
         ));
     }

@@ -20,6 +20,7 @@ import io.gs2.cdk.core.func.Join;
 import io.gs2.cdk.quest.ref.QuestGroupModelRef;
 import io.gs2.cdk.quest.stampSheet.CreateProgressByUserId;
 import io.gs2.cdk.core.model.Config;
+import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.quest.stampSheet.DeleteProgressByUserId;
 import io.gs2.cdk.quest.stampSheet.VerifyCompletedQuestListByUserId;
 import java.util.Arrays;
@@ -48,6 +49,7 @@ public class NamespaceRef {
         String questModelId,
         Boolean force,
         List<Config> config,
+        List<AcquireAction> revertAcquireActions,
         String userId
     ) {
         return (new CreateProgressByUserId(
@@ -55,6 +57,7 @@ public class NamespaceRef {
             questModelId,
             force,
             config,
+            revertAcquireActions,
             userId
         ));
     }
@@ -63,13 +66,15 @@ public class NamespaceRef {
     public CreateProgressByUserId createProgress(
         String questModelId,
         Boolean force,
-        List<Config> config
+        List<Config> config,
+        List<AcquireAction> revertAcquireActions
     ) {
         return (new CreateProgressByUserId(
             this.namespaceName,
             questModelId,
             force,
             config,
+            revertAcquireActions,
             "#{userId}"
         ));
     }

@@ -31,6 +31,7 @@ public class ConsumeSimpleItemsByUserId extends ConsumeAction {
         String namespaceName,
         String inventoryName,
         List<ConsumeCount> consumeCounts,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -40,6 +41,7 @@ public class ConsumeSimpleItemsByUserId extends ConsumeAction {
                     put("namespaceName", namespaceName);
                     put("inventoryName", inventoryName);
                     put("consumeCounts", consumeCounts);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

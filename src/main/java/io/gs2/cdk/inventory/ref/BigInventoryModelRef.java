@@ -51,6 +51,7 @@ public class BigInventoryModelRef {
     public AcquireBigItemByUserId acquireBigItem(
         String itemName,
         String acquireCount,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new AcquireBigItemByUserId(
@@ -58,6 +59,7 @@ public class BigInventoryModelRef {
             this.inventoryName,
             itemName,
             acquireCount,
+            ignoreBuff,
             userId
         ));
     }
@@ -65,13 +67,15 @@ public class BigInventoryModelRef {
 
     public AcquireBigItemByUserId acquireBigItem(
         String itemName,
-        String acquireCount
+        String acquireCount,
+        Boolean ignoreBuff
     ) {
         return (new AcquireBigItemByUserId(
             this.namespaceName,
             this.inventoryName,
             itemName,
             acquireCount,
+            ignoreBuff,
             "#{userId}"
         ));
     }
@@ -107,6 +111,7 @@ public class BigInventoryModelRef {
     public ConsumeBigItemByUserId consumeBigItem(
         String itemName,
         String consumeCount,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new ConsumeBigItemByUserId(
@@ -114,6 +119,7 @@ public class BigInventoryModelRef {
             this.inventoryName,
             itemName,
             consumeCount,
+            ignoreBuff,
             userId
         ));
     }
@@ -121,13 +127,15 @@ public class BigInventoryModelRef {
 
     public ConsumeBigItemByUserId consumeBigItem(
         String itemName,
-        String consumeCount
+        String consumeCount,
+        Boolean ignoreBuff
     ) {
         return (new ConsumeBigItemByUserId(
             this.namespaceName,
             this.inventoryName,
             itemName,
             consumeCount,
+            ignoreBuff,
             "#{userId}"
         ));
     }

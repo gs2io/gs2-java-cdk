@@ -55,12 +55,14 @@ public class NamespaceRef {
     public RecoverStaminaByUserId recoverStamina(
         String staminaName,
         Integer recoverValue,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new RecoverStaminaByUserId(
             this.namespaceName,
             staminaName,
             recoverValue,
+            ignoreBuff,
             userId
         ));
     }
@@ -68,12 +70,14 @@ public class NamespaceRef {
 
     public RecoverStaminaByUserId recoverStamina(
         String staminaName,
-        Integer recoverValue
+        Integer recoverValue,
+        Boolean ignoreBuff
     ) {
         return (new RecoverStaminaByUserId(
             this.namespaceName,
             staminaName,
             recoverValue,
+            ignoreBuff,
             "#{userId}"
         ));
     }
@@ -211,12 +215,14 @@ public class NamespaceRef {
     public ConsumeStaminaByUserId consumeStamina(
         String staminaName,
         Integer consumeValue,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new ConsumeStaminaByUserId(
             this.namespaceName,
             staminaName,
             consumeValue,
+            ignoreBuff,
             userId
         ));
     }
@@ -224,12 +230,14 @@ public class NamespaceRef {
 
     public ConsumeStaminaByUserId consumeStamina(
         String staminaName,
-        Integer consumeValue
+        Integer consumeValue,
+        Boolean ignoreBuff
     ) {
         return (new ConsumeStaminaByUserId(
             this.namespaceName,
             staminaName,
             consumeValue,
+            ignoreBuff,
             "#{userId}"
         ));
     }

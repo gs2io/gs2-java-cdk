@@ -38,6 +38,7 @@ public class NamespaceRef {
         Integer slot,
         Float price,
         Integer count,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new DepositByUserId(
@@ -45,6 +46,7 @@ public class NamespaceRef {
             slot,
             price,
             count,
+            ignoreBuff,
             userId
         ));
     }
@@ -53,13 +55,15 @@ public class NamespaceRef {
     public DepositByUserId deposit(
         Integer slot,
         Float price,
-        Integer count
+        Integer count,
+        Boolean ignoreBuff
     ) {
         return (new DepositByUserId(
             this.namespaceName,
             slot,
             price,
             count,
+            ignoreBuff,
             "#{userId}"
         ));
     }
@@ -90,6 +94,7 @@ public class NamespaceRef {
         Integer slot,
         Integer count,
         Boolean paidOnly,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new WithdrawByUserId(
@@ -97,6 +102,7 @@ public class NamespaceRef {
             slot,
             count,
             paidOnly,
+            ignoreBuff,
             userId
         ));
     }
@@ -105,13 +111,15 @@ public class NamespaceRef {
     public WithdrawByUserId withdraw(
         Integer slot,
         Integer count,
-        Boolean paidOnly
+        Boolean paidOnly,
+        Boolean ignoreBuff
     ) {
         return (new WithdrawByUserId(
             this.namespaceName,
             slot,
             count,
             paidOnly,
+            ignoreBuff,
             "#{userId}"
         ));
     }

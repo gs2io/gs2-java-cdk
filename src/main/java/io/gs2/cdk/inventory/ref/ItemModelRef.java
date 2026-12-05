@@ -48,6 +48,7 @@ public class ItemModelRef {
         Long expiresAt,
         Boolean createNewItemSet,
         String itemSetName,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new AcquireItemSetByUserId(
@@ -58,6 +59,7 @@ public class ItemModelRef {
             expiresAt,
             createNewItemSet,
             itemSetName,
+            ignoreBuff,
             userId
         ));
     }
@@ -67,7 +69,8 @@ public class ItemModelRef {
         Long acquireCount,
         Long expiresAt,
         Boolean createNewItemSet,
-        String itemSetName
+        String itemSetName,
+        Boolean ignoreBuff
     ) {
         return (new AcquireItemSetByUserId(
             this.namespaceName,
@@ -77,6 +80,7 @@ public class ItemModelRef {
             expiresAt,
             createNewItemSet,
             itemSetName,
+            ignoreBuff,
             "#{userId}"
         ));
     }
@@ -174,6 +178,7 @@ public class ItemModelRef {
     public ConsumeItemSetByUserId consumeItemSet(
         Long consumeCount,
         String itemSetName,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new ConsumeItemSetByUserId(
@@ -182,6 +187,7 @@ public class ItemModelRef {
             this.itemName,
             consumeCount,
             itemSetName,
+            ignoreBuff,
             userId
         ));
     }
@@ -189,7 +195,8 @@ public class ItemModelRef {
 
     public ConsumeItemSetByUserId consumeItemSet(
         Long consumeCount,
-        String itemSetName
+        String itemSetName,
+        Boolean ignoreBuff
     ) {
         return (new ConsumeItemSetByUserId(
             this.namespaceName,
@@ -197,6 +204,7 @@ public class ItemModelRef {
             this.itemName,
             consumeCount,
             itemSetName,
+            ignoreBuff,
             "#{userId}"
         ));
     }

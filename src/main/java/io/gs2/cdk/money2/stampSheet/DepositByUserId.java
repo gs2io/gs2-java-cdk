@@ -31,6 +31,7 @@ public class DepositByUserId extends AcquireAction {
         String namespaceName,
         Integer slot,
         List<DepositTransaction> depositTransactions,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -40,6 +41,7 @@ public class DepositByUserId extends AcquireAction {
                     put("namespaceName", namespaceName);
                     put("slot", slot);
                     put("depositTransactions", depositTransactions);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

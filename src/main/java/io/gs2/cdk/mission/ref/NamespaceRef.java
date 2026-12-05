@@ -20,6 +20,7 @@ import io.gs2.cdk.core.func.Join;
 import io.gs2.cdk.mission.ref.MissionGroupModelRef;
 import io.gs2.cdk.mission.ref.CounterModelRef;
 import io.gs2.cdk.mission.stampSheet.RevertReceiveByUserId;
+import io.gs2.cdk.mission.stampSheet.BatchRevertReceiveByUserId;
 import io.gs2.cdk.mission.stampSheet.IncreaseCounterByUserId;
 import io.gs2.cdk.mission.stampSheet.SetCounterByUserId;
 import io.gs2.cdk.mission.model.ScopedValue;
@@ -82,6 +83,32 @@ public class NamespaceRef {
             this.namespaceName,
             missionGroupName,
             missionTaskName,
+            "#{userId}"
+        ));
+    }
+
+    public BatchRevertReceiveByUserId batchRevertReceive(
+        String missionGroupName,
+        List<String> missionTaskNames,
+        String userId
+    ) {
+        return (new BatchRevertReceiveByUserId(
+            this.namespaceName,
+            missionGroupName,
+            missionTaskNames,
+            userId
+        ));
+    }
+
+
+    public BatchRevertReceiveByUserId batchRevertReceive(
+        String missionGroupName,
+        List<String> missionTaskNames
+    ) {
+        return (new BatchRevertReceiveByUserId(
+            this.namespaceName,
+            missionGroupName,
+            missionTaskNames,
             "#{userId}"
         ));
     }

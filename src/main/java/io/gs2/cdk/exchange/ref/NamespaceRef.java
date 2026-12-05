@@ -23,6 +23,7 @@ import io.gs2.cdk.exchange.stampSheet.ExchangeByUserId;
 import io.gs2.cdk.core.model.Config;
 import io.gs2.cdk.exchange.stampSheet.IncrementalExchangeByUserId;
 import io.gs2.cdk.exchange.stampSheet.CreateAwaitByUserId;
+import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.exchange.stampSheet.AcquireForceByUserId;
 import io.gs2.cdk.exchange.stampSheet.SkipByUserId;
 import io.gs2.cdk.exchange.stampSheet.DeleteAwaitByUserId;
@@ -121,6 +122,7 @@ public class NamespaceRef {
         String rateName,
         Integer count,
         List<Config> config,
+        List<AcquireAction> revertAcquireActions,
         String userId
     ) {
         return (new CreateAwaitByUserId(
@@ -128,6 +130,7 @@ public class NamespaceRef {
             rateName,
             count,
             config,
+            revertAcquireActions,
             userId
         ));
     }
@@ -136,13 +139,15 @@ public class NamespaceRef {
     public CreateAwaitByUserId createAwait(
         String rateName,
         Integer count,
-        List<Config> config
+        List<Config> config,
+        List<AcquireAction> revertAcquireActions
     ) {
         return (new CreateAwaitByUserId(
             this.namespaceName,
             rateName,
             count,
             config,
+            revertAcquireActions,
             "#{userId}"
         ));
     }

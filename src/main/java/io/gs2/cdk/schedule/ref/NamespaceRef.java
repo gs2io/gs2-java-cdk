@@ -40,6 +40,8 @@ public class NamespaceRef {
         String triggerStrategy,
         Integer ttl,
         String eventId,
+        Long triggeredAt,
+        Long expiresAt,
         String userId
     ) {
         return (new TriggerByUserId(
@@ -48,6 +50,8 @@ public class NamespaceRef {
             triggerStrategy,
             ttl,
             eventId,
+            triggeredAt,
+            expiresAt,
             userId
         ));
     }
@@ -57,7 +61,9 @@ public class NamespaceRef {
         String triggerName,
         String triggerStrategy,
         Integer ttl,
-        String eventId
+        String eventId,
+        Long triggeredAt,
+        Long expiresAt
     ) {
         return (new TriggerByUserId(
             this.namespaceName,
@@ -65,6 +71,8 @@ public class NamespaceRef {
             triggerStrategy,
             ttl,
             eventId,
+            triggeredAt,
+            expiresAt,
             "#{userId}"
         ));
     }

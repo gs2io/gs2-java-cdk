@@ -32,6 +32,7 @@ public class ConsumeItemSetByUserId extends ConsumeAction {
         String itemName,
         Long consumeCount,
         String itemSetName,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -43,6 +44,7 @@ public class ConsumeItemSetByUserId extends ConsumeAction {
                     put("itemName", itemName);
                     put("consumeCount", consumeCount);
                     put("itemSetName", itemSetName);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

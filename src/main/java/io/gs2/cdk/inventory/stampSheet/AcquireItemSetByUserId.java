@@ -34,6 +34,7 @@ public class AcquireItemSetByUserId extends AcquireAction {
         Long expiresAt,
         Boolean createNewItemSet,
         String itemSetName,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -47,6 +48,7 @@ public class AcquireItemSetByUserId extends AcquireAction {
                     put("expiresAt", expiresAt);
                     put("createNewItemSet", createNewItemSet);
                     put("itemSetName", itemSetName);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

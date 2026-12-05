@@ -21,6 +21,7 @@ import io.gs2.cdk.inbox.ref.GlobalMessageRef;
 import io.gs2.cdk.inbox.stampSheet.SendMessageByUserId;
 import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.inbox.model.TimeSpan;
+import io.gs2.cdk.inbox.stampSheet.CloseMessageByUserId;
 import io.gs2.cdk.inbox.stampSheet.OpenMessageByUserId;
 import io.gs2.cdk.inbox.stampSheet.DeleteMessageByUserId;
 import java.util.Arrays;
@@ -75,6 +76,28 @@ public class NamespaceRef {
             readAcquireActions,
             expiresAt,
             expiresTimeSpan,
+            "#{userId}"
+        ));
+    }
+
+    public CloseMessageByUserId closeMessage(
+        String messageName,
+        String userId
+    ) {
+        return (new CloseMessageByUserId(
+            this.namespaceName,
+            messageName,
+            userId
+        ));
+    }
+
+
+    public CloseMessageByUserId closeMessage(
+        String messageName
+    ) {
+        return (new CloseMessageByUserId(
+            this.namespaceName,
+            messageName,
             "#{userId}"
         ));
     }

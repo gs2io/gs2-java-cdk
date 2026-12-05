@@ -30,6 +30,7 @@ public class MarkReleaseByUserId extends AcquireAction {
         String namespaceName,
         String propertyId,
         List<String> nodeModelNames,
+        List<AcquireAction> revertAcquireActions,
         String userId
     ) {
         super(
@@ -39,6 +40,7 @@ public class MarkReleaseByUserId extends AcquireAction {
                     put("namespaceName", namespaceName);
                     put("propertyId", propertyId);
                     put("nodeModelNames", nodeModelNames);
+                    put("revertAcquireActions", revertAcquireActions);
                     put("userId", userId);
                 }
             }

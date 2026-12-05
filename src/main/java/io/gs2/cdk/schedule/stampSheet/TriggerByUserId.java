@@ -32,6 +32,8 @@ public class TriggerByUserId extends AcquireAction {
         String triggerStrategy,
         Integer ttl,
         String eventId,
+        Long triggeredAt,
+        Long expiresAt,
         String userId
     ) {
         super(
@@ -43,6 +45,8 @@ public class TriggerByUserId extends AcquireAction {
                     put("triggerStrategy", triggerStrategy);
                     put("ttl", ttl);
                     put("eventId", eventId);
+                    put("triggeredAt", triggeredAt);
+                    put("expiresAt", expiresAt);
                     put("userId", userId);
                 }
             }

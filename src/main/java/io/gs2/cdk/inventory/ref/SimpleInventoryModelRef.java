@@ -58,6 +58,7 @@ public class SimpleInventoryModelRef {
             this.namespaceName,
             this.inventoryName,
             acquireCounts,
+            null,
             userId
         ));
     }
@@ -70,6 +71,7 @@ public class SimpleInventoryModelRef {
             this.namespaceName,
             this.inventoryName,
             acquireCounts,
+            null,
             "#{userId}"
         ));
     }
@@ -82,6 +84,7 @@ public class SimpleInventoryModelRef {
             this.namespaceName,
             this.inventoryName,
             consumeCounts,
+            null,
             userId
         ));
     }
@@ -94,6 +97,7 @@ public class SimpleInventoryModelRef {
             this.namespaceName,
             this.inventoryName,
             consumeCounts,
+            null,
             "#{userId}"
         ));
     }

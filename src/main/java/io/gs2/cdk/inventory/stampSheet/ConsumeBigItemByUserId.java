@@ -31,6 +31,7 @@ public class ConsumeBigItemByUserId extends ConsumeAction {
         String inventoryName,
         String itemName,
         String consumeCount,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -41,6 +42,7 @@ public class ConsumeBigItemByUserId extends ConsumeAction {
                     put("inventoryName", inventoryName);
                     put("itemName", itemName);
                     put("consumeCount", consumeCount);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

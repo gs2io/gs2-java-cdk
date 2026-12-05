@@ -21,6 +21,7 @@ public enum BuffTargetModelTargetModelName {
     GS2_EXCHANGE_INCREMENTAL_RATE_MODEL,
     GS2_EXCHANGE_RATE_MODEL,
     GS2_EXPERIENCE_EXPERIENCE_MODEL,
+    GS2_EXPERIENCE_LEVEL_SYNC,
     GS2_EXPERIENCE_STATUS,
     GS2_FORMATION_MOLD,
     GS2_IDLE_CATEGORY_MODEL,
@@ -53,6 +54,8 @@ public enum BuffTargetModelTargetModelName {
                 return "Gs2Exchange:RateModel";
             case GS2_EXPERIENCE_EXPERIENCE_MODEL:
                 return "Gs2Experience:ExperienceModel";
+            case GS2_EXPERIENCE_LEVEL_SYNC:
+                return "Gs2Experience:LevelSync";
             case GS2_EXPERIENCE_STATUS:
                 return "Gs2Experience:Status";
             case GS2_FORMATION_MOLD:

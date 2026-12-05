@@ -32,6 +32,7 @@ public class CreateProgressByUserId extends AcquireAction {
         String questModelId,
         Boolean force,
         List<Config> config,
+        List<AcquireAction> revertAcquireActions,
         String userId
     ) {
         super(
@@ -42,6 +43,7 @@ public class CreateProgressByUserId extends AcquireAction {
                     put("questModelId", questModelId);
                     put("force", force);
                     put("config", config);
+                    put("revertAcquireActions", revertAcquireActions);
                     put("userId", userId);
                 }
             }

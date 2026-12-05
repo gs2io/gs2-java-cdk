@@ -152,6 +152,7 @@ public class NamespaceRef {
             expiresAt,
             createNewItemSet,
             itemSetName,
+            null,
             userId
         ));
     }
@@ -173,6 +174,7 @@ public class NamespaceRef {
             expiresAt,
             createNewItemSet,
             itemSetName,
+            null,
             "#{userId}"
         ));
     }
@@ -288,6 +290,7 @@ public class NamespaceRef {
             this.namespaceName,
             inventoryName,
             acquireCounts,
+            null,
             userId
         ));
     }
@@ -301,6 +304,7 @@ public class NamespaceRef {
             this.namespaceName,
             inventoryName,
             acquireCounts,
+            null,
             "#{userId}"
         ));
     }
@@ -342,6 +346,7 @@ public class NamespaceRef {
             inventoryName,
             itemName,
             acquireCount,
+            null,
             userId
         ));
     }
@@ -357,6 +362,7 @@ public class NamespaceRef {
             inventoryName,
             itemName,
             acquireCount,
+            null,
             "#{userId}"
         ));
     }
@@ -438,6 +444,7 @@ public class NamespaceRef {
             itemName,
             consumeCount,
             itemSetName,
+            null,
             userId
         ));
     }
@@ -455,6 +462,7 @@ public class NamespaceRef {
             itemName,
             consumeCount,
             itemSetName,
+            null,
             "#{userId}"
         ));
     }
@@ -548,6 +556,7 @@ public class NamespaceRef {
             this.namespaceName,
             inventoryName,
             consumeCounts,
+            null,
             userId
         ));
     }
@@ -561,6 +570,7 @@ public class NamespaceRef {
             this.namespaceName,
             inventoryName,
             consumeCounts,
+            null,
             "#{userId}"
         ));
     }
@@ -614,6 +624,7 @@ public class NamespaceRef {
             inventoryName,
             itemName,
             consumeCount,
+            null,
             userId
         ));
     }
@@ -629,6 +640,7 @@ public class NamespaceRef {
             inventoryName,
             itemName,
             consumeCount,
+            null,
             "#{userId}"
         ));
     }

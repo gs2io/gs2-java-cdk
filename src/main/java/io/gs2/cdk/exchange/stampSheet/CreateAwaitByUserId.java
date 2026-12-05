@@ -32,6 +32,7 @@ public class CreateAwaitByUserId extends AcquireAction {
         String rateName,
         Integer count,
         List<Config> config,
+        List<AcquireAction> revertAcquireActions,
         String userId
     ) {
         super(
@@ -42,6 +43,7 @@ public class CreateAwaitByUserId extends AcquireAction {
                     put("rateName", rateName);
                     put("count", count);
                     put("config", config);
+                    put("revertAcquireActions", revertAcquireActions);
                     put("userId", userId);
                 }
             }

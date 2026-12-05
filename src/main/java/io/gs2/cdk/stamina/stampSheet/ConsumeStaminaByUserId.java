@@ -30,6 +30,7 @@ public class ConsumeStaminaByUserId extends ConsumeAction {
         String namespaceName,
         String staminaName,
         Integer consumeValue,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -39,6 +40,7 @@ public class ConsumeStaminaByUserId extends ConsumeAction {
                     put("namespaceName", namespaceName);
                     put("staminaName", staminaName);
                     put("consumeValue", consumeValue);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

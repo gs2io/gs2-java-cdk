@@ -19,7 +19,8 @@ import io.gs2.cdk.core.func.GetAttr;
 import io.gs2.cdk.core.func.Join;
 import io.gs2.cdk.skillTree.ref.NodeModelRef;
 import io.gs2.cdk.skillTree.stampSheet.MarkReleaseByUserId;
-import io.gs2.cdk.skillTree.stampSheet.MarkRestrainByUserId;
+import io.gs2.cdk.core.model.AcquireAction;
+import io.gs2.cdk.skillTree.stampSheet.MarkResetByUserId;
 import io.gs2.cdk.skillTree.stampSheet.VerifyStatusByUserId;
 import java.util.Arrays;
 import java.util.List;
@@ -46,12 +47,14 @@ public class NamespaceRef {
     public MarkReleaseByUserId markRelease(
         String propertyId,
         List<String> nodeModelNames,
+        List<AcquireAction> revertAcquireActions,
         String userId
     ) {
         return (new MarkReleaseByUserId(
             this.namespaceName,
             propertyId,
             nodeModelNames,
+            revertAcquireActions,
             userId
         ));
     }
@@ -59,38 +62,36 @@ public class NamespaceRef {
 
     public MarkReleaseByUserId markRelease(
         String propertyId,
-        List<String> nodeModelNames
+        List<String> nodeModelNames,
+        List<AcquireAction> revertAcquireActions
     ) {
         return (new MarkReleaseByUserId(
             this.namespaceName,
             propertyId,
             nodeModelNames,
+            revertAcquireActions,
             "#{userId}"
         ));
     }
 
-    public MarkRestrainByUserId markRestrain(
+    public MarkResetByUserId markReset(
         String propertyId,
-        List<String> nodeModelNames,
         String userId
     ) {
-        return (new MarkRestrainByUserId(
+        return (new MarkResetByUserId(
             this.namespaceName,
             propertyId,
-            nodeModelNames,
             userId
         ));
     }
 
 
-    public MarkRestrainByUserId markRestrain(
-        String propertyId,
-        List<String> nodeModelNames
+    public MarkResetByUserId markReset(
+        String propertyId
     ) {
-        return (new MarkRestrainByUserId(
+        return (new MarkResetByUserId(
             this.namespaceName,
             propertyId,
-            nodeModelNames,
             "#{userId}"
         ));
     }

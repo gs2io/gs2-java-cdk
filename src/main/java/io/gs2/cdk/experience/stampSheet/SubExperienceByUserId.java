@@ -31,6 +31,7 @@ public class SubExperienceByUserId extends ConsumeAction {
         String experienceName,
         String propertyId,
         Long experienceValue,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -41,6 +42,7 @@ public class SubExperienceByUserId extends ConsumeAction {
                     put("experienceName", experienceName);
                     put("propertyId", propertyId);
                     put("experienceValue", experienceValue);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

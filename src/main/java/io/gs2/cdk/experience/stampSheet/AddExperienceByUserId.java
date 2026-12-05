@@ -32,6 +32,7 @@ public class AddExperienceByUserId extends AcquireAction {
         String propertyId,
         Long experienceValue,
         Boolean truncateExperienceWhenRankUp,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -43,6 +44,7 @@ public class AddExperienceByUserId extends AcquireAction {
                     put("propertyId", propertyId);
                     put("experienceValue", experienceValue);
                     put("truncateExperienceWhenRankUp", truncateExperienceWhenRankUp);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

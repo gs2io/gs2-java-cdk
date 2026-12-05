@@ -31,6 +31,7 @@ public class DepositByUserId extends AcquireAction {
         Integer slot,
         Float price,
         Integer count,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -41,6 +42,7 @@ public class DepositByUserId extends AcquireAction {
                     put("slot", slot);
                     put("price", price);
                     put("count", count);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

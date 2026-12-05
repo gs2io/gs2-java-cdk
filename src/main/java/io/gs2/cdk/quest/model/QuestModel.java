@@ -19,6 +19,9 @@ import io.gs2.cdk.quest.model.Contents;
 import io.gs2.cdk.core.model.VerifyAction;
 import io.gs2.cdk.core.model.ConsumeAction;
 import io.gs2.cdk.quest.model.options.QuestModelOptions;
+import io.gs2.cdk.quest.model.options.QuestModelFailedAcquireActionsModeIsFixedOptions;
+import io.gs2.cdk.quest.model.options.QuestModelFailedAcquireActionsModeIsRevertOptions;
+import io.gs2.cdk.quest.model.enums.QuestModelFailedAcquireActionsMode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
@@ -27,6 +30,7 @@ import java.util.stream.Collectors;
 public class QuestModel {
     private String name;
     private List<Contents> contents;
+    private QuestModelFailedAcquireActionsMode failedAcquireActionsMode;
     private String metadata = null;
     private String challengePeriodEventId = null;
     private List<AcquireAction> firstCompleteAcquireActions = null;
@@ -38,10 +42,12 @@ public class QuestModel {
     public QuestModel(
         String name,
         List<Contents> contents,
+        QuestModelFailedAcquireActionsMode failedAcquireActionsMode,
         QuestModelOptions options
     ) {
         this.name = name;
         this.contents = contents;
+        this.failedAcquireActionsMode = failedAcquireActionsMode;
         this.metadata = options.metadata;
         this.challengePeriodEventId = options.challengePeriodEventId;
         this.firstCompleteAcquireActions = options.firstCompleteAcquireActions;
@@ -52,10 +58,76 @@ public class QuestModel {
     }
     public QuestModel(
         String name,
-        List<Contents> contents
+        List<Contents> contents,
+        QuestModelFailedAcquireActionsMode failedAcquireActionsMode
     ) {
         this.name = name;
         this.contents = contents;
+        this.failedAcquireActionsMode = failedAcquireActionsMode;
+    }
+
+    public static QuestModel failedAcquireActionsModeIsFixed(
+        String name,
+        List<Contents> contents,
+        QuestModelFailedAcquireActionsModeIsFixedOptions options
+    ) {
+        return (new QuestModel(
+            name,
+            contents,
+            QuestModelFailedAcquireActionsMode.FIXED,
+            new QuestModelOptions()
+                .withMetadata(options.metadata)
+                .withChallengePeriodEventId(options.challengePeriodEventId)
+                .withFirstCompleteAcquireActions(options.firstCompleteAcquireActions)
+                .withVerifyActions(options.verifyActions)
+                .withConsumeActions(options.consumeActions)
+                .withFailedAcquireActions(options.failedAcquireActions)
+                .withPremiseQuestNames(options.premiseQuestNames)
+        ));
+    }
+
+
+    public static QuestModel failedAcquireActionsModeIsFixed(
+        String name,
+        List<Contents> contents
+    ) {
+        return (new QuestModel(
+            name,
+            contents,
+            QuestModelFailedAcquireActionsMode.FIXED
+        ));
+    }
+
+    public static QuestModel failedAcquireActionsModeIsRevert(
+        String name,
+        List<Contents> contents,
+        QuestModelFailedAcquireActionsModeIsRevertOptions options
+    ) {
+        return (new QuestModel(
+            name,
+            contents,
+            QuestModelFailedAcquireActionsMode.REVERT,
+            new QuestModelOptions()
+                .withMetadata(options.metadata)
+                .withChallengePeriodEventId(options.challengePeriodEventId)
+                .withFirstCompleteAcquireActions(options.firstCompleteAcquireActions)
+                .withVerifyActions(options.verifyActions)
+                .withConsumeActions(options.consumeActions)
+                .withFailedAcquireActions(options.failedAcquireActions)
+                .withPremiseQuestNames(options.premiseQuestNames)
+        ));
+    }
+
+
+    public static QuestModel failedAcquireActionsModeIsRevert(
+        String name,
+        List<Contents> contents
+    ) {
+        return (new QuestModel(
+            name,
+            contents,
+            QuestModelFailedAcquireActionsMode.REVERT
+        ));
     }
 
     public Map<String, Object> properties(
@@ -86,6 +158,10 @@ public class QuestModel {
         if (this.consumeActions != null) {
             properties.put("consumeActions", this.consumeActions.stream().map(v -> v.properties(
                     )).collect(Collectors.toList()));
+        }
+        if (this.failedAcquireActionsMode != null) {
+            properties.put("failedAcquireActionsMode", this.failedAcquireActionsMode.toString(
+            ));
         }
         if (this.failedAcquireActions != null) {
             properties.put("failedAcquireActions", this.failedAcquireActions.stream().map(v -> v.properties(

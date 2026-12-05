@@ -18,6 +18,7 @@ import io.gs2.cdk.core.model.VerifyAction;
 import io.gs2.cdk.core.model.ConsumeAction;
 import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.exchange.model.enums.RateModelTimingType;
+import io.gs2.cdk.exchange.model.enums.RateModelCancelMode;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,6 +31,8 @@ public class RateModelOptions {
     public List<ConsumeAction> consumeActions;
     public Integer lockTime;
     public List<AcquireAction> acquireActions;
+    public RateModelCancelMode cancelMode;
+    public List<AcquireAction> cancelAcquireActions;
     
     public RateModelOptions withMetadata(
         String metadata
@@ -63,6 +66,20 @@ public class RateModelOptions {
         List<AcquireAction> acquireActions
     ) {
         this.acquireActions = acquireActions;
+        return this;
+    }
+    
+    public RateModelOptions withCancelMode(
+        RateModelCancelMode cancelMode
+    ) {
+        this.cancelMode = cancelMode;
+        return this;
+    }
+    
+    public RateModelOptions withCancelAcquireActions(
+        List<AcquireAction> cancelAcquireActions
+    ) {
+        this.cancelAcquireActions = cancelAcquireActions;
         return this;
     }
 }

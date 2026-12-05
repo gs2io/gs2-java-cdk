@@ -16,7 +16,6 @@
 package io.gs2.cdk.skillTree.model;
 import io.gs2.cdk.core.model.VerifyAction;
 import io.gs2.cdk.core.model.ConsumeAction;
-import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.skillTree.model.options.NodeModelOptions;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,34 +25,27 @@ import java.util.stream.Collectors;
 public class NodeModel {
     private String name;
     private List<ConsumeAction> releaseConsumeActions;
-    private Float restrainReturnRate;
     private String metadata = null;
     private List<VerifyAction> releaseVerifyActions = null;
-    private List<AcquireAction> returnAcquireActions = null;
     private List<String> premiseNodeNames = null;
 
     public NodeModel(
         String name,
         List<ConsumeAction> releaseConsumeActions,
-        Float restrainReturnRate,
         NodeModelOptions options
     ) {
         this.name = name;
         this.releaseConsumeActions = releaseConsumeActions;
-        this.restrainReturnRate = restrainReturnRate;
         this.metadata = options.metadata;
         this.releaseVerifyActions = options.releaseVerifyActions;
-        this.returnAcquireActions = options.returnAcquireActions;
         this.premiseNodeNames = options.premiseNodeNames;
     }
     public NodeModel(
         String name,
-        List<ConsumeAction> releaseConsumeActions,
-        Float restrainReturnRate
+        List<ConsumeAction> releaseConsumeActions
     ) {
         this.name = name;
         this.releaseConsumeActions = releaseConsumeActions;
-        this.restrainReturnRate = restrainReturnRate;
     }
 
     public Map<String, Object> properties(
@@ -73,9 +65,6 @@ public class NodeModel {
         if (this.releaseConsumeActions != null) {
             properties.put("releaseConsumeActions", this.releaseConsumeActions.stream().map(v -> v.properties(
                     )).collect(Collectors.toList()));
-        }
-        if (this.restrainReturnRate != null) {
-            properties.put("restrainReturnRate", this.restrainReturnRate);
         }
         if (this.premiseNodeNames != null) {
             properties.put("premiseNodeNames", this.premiseNodeNames);

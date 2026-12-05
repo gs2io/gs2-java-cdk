@@ -31,6 +31,7 @@ public class WithdrawByUserId extends ConsumeAction {
         Integer slot,
         Integer withdrawCount,
         Boolean paidOnly,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -41,6 +42,7 @@ public class WithdrawByUserId extends ConsumeAction {
                     put("slot", slot);
                     put("withdrawCount", withdrawCount);
                     put("paidOnly", paidOnly);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

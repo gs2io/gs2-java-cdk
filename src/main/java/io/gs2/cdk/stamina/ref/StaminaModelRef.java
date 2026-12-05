@@ -47,24 +47,28 @@ public class StaminaModelRef {
 
     public RecoverStaminaByUserId recoverStamina(
         Integer recoverValue,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new RecoverStaminaByUserId(
             this.namespaceName,
             this.staminaName,
             recoverValue,
+            ignoreBuff,
             userId
         ));
     }
 
 
     public RecoverStaminaByUserId recoverStamina(
-        Integer recoverValue
+        Integer recoverValue,
+        Boolean ignoreBuff
     ) {
         return (new RecoverStaminaByUserId(
             this.namespaceName,
             this.staminaName,
             recoverValue,
+            ignoreBuff,
             "#{userId}"
         ));
     }
@@ -191,24 +195,28 @@ public class StaminaModelRef {
 
     public ConsumeStaminaByUserId consumeStamina(
         Integer consumeValue,
+        Boolean ignoreBuff,
         String userId
     ) {
         return (new ConsumeStaminaByUserId(
             this.namespaceName,
             this.staminaName,
             consumeValue,
+            ignoreBuff,
             userId
         ));
     }
 
 
     public ConsumeStaminaByUserId consumeStamina(
-        Integer consumeValue
+        Integer consumeValue,
+        Boolean ignoreBuff
     ) {
         return (new ConsumeStaminaByUserId(
             this.namespaceName,
             this.staminaName,
             consumeValue,
+            ignoreBuff,
             "#{userId}"
         ));
     }

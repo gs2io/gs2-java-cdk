@@ -31,6 +31,7 @@ public class AcquireSimpleItemsByUserId extends AcquireAction {
         String namespaceName,
         String inventoryName,
         List<AcquireCount> acquireCounts,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -40,6 +41,7 @@ public class AcquireSimpleItemsByUserId extends AcquireAction {
                     put("namespaceName", namespaceName);
                     put("inventoryName", inventoryName);
                     put("acquireCounts", acquireCounts);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

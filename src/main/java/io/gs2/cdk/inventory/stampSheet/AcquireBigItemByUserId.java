@@ -31,6 +31,7 @@ public class AcquireBigItemByUserId extends AcquireAction {
         String inventoryName,
         String itemName,
         String acquireCount,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -41,6 +42,7 @@ public class AcquireBigItemByUserId extends AcquireAction {
                     put("inventoryName", inventoryName);
                     put("itemName", itemName);
                     put("acquireCount", acquireCount);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

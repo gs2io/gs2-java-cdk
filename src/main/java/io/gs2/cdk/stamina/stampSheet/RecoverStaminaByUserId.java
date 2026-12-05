@@ -30,6 +30,7 @@ public class RecoverStaminaByUserId extends AcquireAction {
         String namespaceName,
         String staminaName,
         Integer recoverValue,
+        Boolean ignoreBuff,
         String userId
     ) {
         super(
@@ -39,6 +40,7 @@ public class RecoverStaminaByUserId extends AcquireAction {
                     put("namespaceName", namespaceName);
                     put("staminaName", staminaName);
                     put("recoverValue", recoverValue);
+                    put("ignoreBuff", ignoreBuff);
                     put("userId", userId);
                 }
             }

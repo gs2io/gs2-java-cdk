@@ -18,6 +18,7 @@ import io.gs2.cdk.core.model.VerifyAction;
 import io.gs2.cdk.core.model.ConsumeAction;
 import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.exchange.model.enums.RateModelTimingType;
+import io.gs2.cdk.exchange.model.enums.RateModelCancelMode;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -29,6 +30,7 @@ public class RateModelTimingTypeIsImmediateOptions {
     public List<VerifyAction> verifyActions;
     public List<ConsumeAction> consumeActions;
     public List<AcquireAction> acquireActions;
+    public List<AcquireAction> cancelAcquireActions;
     
     public RateModelTimingTypeIsImmediateOptions withMetadata(
         String metadata
@@ -55,6 +57,13 @@ public class RateModelTimingTypeIsImmediateOptions {
         List<AcquireAction> acquireActions
     ) {
         this.acquireActions = acquireActions;
+        return this;
+    }
+    
+    public RateModelTimingTypeIsImmediateOptions withCancelAcquireActions(
+        List<AcquireAction> cancelAcquireActions
+    ) {
+        this.cancelAcquireActions = cancelAcquireActions;
         return this;
     }
 }

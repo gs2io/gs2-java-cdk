@@ -20,6 +20,8 @@ import io.gs2.cdk.core.func.Join;
 import io.gs2.cdk.ranking2.ref.GlobalRankingModelRef;
 import io.gs2.cdk.ranking2.ref.SubscribeRankingModelRef;
 import io.gs2.cdk.ranking2.ref.ClusterRankingModelRef;
+import io.gs2.cdk.ranking2.stampSheet.DeleteGlobalRankingReceivedRewardByUserId;
+import io.gs2.cdk.ranking2.stampSheet.DeleteClusterRankingReceivedRewardByUserId;
 import io.gs2.cdk.ranking2.stampSheet.CreateGlobalRankingReceivedRewardByUserId;
 import io.gs2.cdk.ranking2.stampSheet.CreateClusterRankingReceivedRewardByUserId;
 import io.gs2.cdk.ranking2.stampSheet.VerifyGlobalRankingScoreByUserId;
@@ -62,6 +64,62 @@ public class NamespaceRef {
         return (new ClusterRankingModelRef(
             this.namespaceName,
             rankingName
+        ));
+    }
+
+    public DeleteGlobalRankingReceivedRewardByUserId deleteGlobalRankingReceivedReward(
+        String rankingName,
+        Long season,
+        String userId
+    ) {
+        return (new DeleteGlobalRankingReceivedRewardByUserId(
+            this.namespaceName,
+            rankingName,
+            season,
+            userId
+        ));
+    }
+
+
+    public DeleteGlobalRankingReceivedRewardByUserId deleteGlobalRankingReceivedReward(
+        String rankingName,
+        Long season
+    ) {
+        return (new DeleteGlobalRankingReceivedRewardByUserId(
+            this.namespaceName,
+            rankingName,
+            season,
+            "#{userId}"
+        ));
+    }
+
+    public DeleteClusterRankingReceivedRewardByUserId deleteClusterRankingReceivedReward(
+        String rankingName,
+        String clusterName,
+        Long season,
+        String userId
+    ) {
+        return (new DeleteClusterRankingReceivedRewardByUserId(
+            this.namespaceName,
+            rankingName,
+            clusterName,
+            season,
+            userId
+        ));
+    }
+
+
+    public DeleteClusterRankingReceivedRewardByUserId deleteClusterRankingReceivedReward(
+        String rankingName,
+        String clusterName,
+        Long season
+    ) {
+        return (new DeleteClusterRankingReceivedRewardByUserId(
+            this.namespaceName,
+            rankingName,
+            clusterName,
+            season,
+            "#{userId}"
         ));
     }
 

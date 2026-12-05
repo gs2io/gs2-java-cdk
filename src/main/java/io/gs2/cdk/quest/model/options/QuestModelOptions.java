@@ -18,6 +18,7 @@ import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.quest.model.Contents;
 import io.gs2.cdk.core.model.VerifyAction;
 import io.gs2.cdk.core.model.ConsumeAction;
+import io.gs2.cdk.quest.model.enums.QuestModelFailedAcquireActionsMode;
 
 import java.util.HashMap;
 import java.util.Map;
