@@ -44,6 +44,7 @@ public class Namespace extends CdkResource {
     private TransactionSettingV2 transactionSettingV2 = null;
     private Boolean allowCreateRoom = null;
     private Integer messageLifeTimeDays = null;
+    private Boolean enableBackendPostBan = null;
     private ScriptSetting postMessageScript = null;
     private ScriptSetting createRoomScript = null;
     private ScriptSetting deleteRoomScript = null;
@@ -68,6 +69,7 @@ public class Namespace extends CdkResource {
         this.transactionSettingV2 = options.transactionSettingV2;
         this.allowCreateRoom = options.allowCreateRoom;
         this.messageLifeTimeDays = options.messageLifeTimeDays;
+        this.enableBackendPostBan = options.enableBackendPostBan;
         this.postMessageScript = options.postMessageScript;
         this.createRoomScript = options.createRoomScript;
         this.deleteRoomScript = options.deleteRoomScript;
@@ -129,6 +131,9 @@ public class Namespace extends CdkResource {
         }
         if (this.messageLifeTimeDays != null) {
             properties.put("MessageLifeTimeDays", this.messageLifeTimeDays);
+        }
+        if (this.enableBackendPostBan != null) {
+            properties.put("EnableBackendPostBan", this.enableBackendPostBan);
         }
         if (this.postMessageScript != null) {
             properties.put("PostMessageScript", this.postMessageScript.properties(

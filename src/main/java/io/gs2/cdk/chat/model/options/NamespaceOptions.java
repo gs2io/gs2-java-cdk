@@ -32,6 +32,7 @@ public class NamespaceOptions {
     public TransactionSettingV2 transactionSettingV2;
     public Boolean allowCreateRoom;
     public Integer messageLifeTimeDays;
+    public Boolean enableBackendPostBan;
     public ScriptSetting postMessageScript;
     public ScriptSetting createRoomScript;
     public ScriptSetting deleteRoomScript;
@@ -72,6 +73,13 @@ public class NamespaceOptions {
         Integer messageLifeTimeDays
     ) {
         this.messageLifeTimeDays = messageLifeTimeDays;
+        return this;
+    }
+    
+    public NamespaceOptions withEnableBackendPostBan(
+        Boolean enableBackendPostBan
+    ) {
+        this.enableBackendPostBan = enableBackendPostBan;
         return this;
     }
     
