@@ -30,6 +30,7 @@ public class NamespaceOptions {
     @Deprecated
     public TransactionSetting transactionSetting;
     public TransactionSettingV2 transactionSettingV2;
+    public Boolean enableBlackListRestriction;
     public ScriptSetting followScript;
     public ScriptSetting unfollowScript;
     public ScriptSetting sendRequestScript;
@@ -64,6 +65,13 @@ public class NamespaceOptions {
         TransactionSettingV2 transactionSettingV2
     ) {
         this.transactionSettingV2 = transactionSettingV2;
+        return this;
+    }
+    
+    public NamespaceOptions withEnableBlackListRestriction(
+        Boolean enableBlackListRestriction
+    ) {
+        this.enableBlackListRestriction = enableBlackListRestriction;
         return this;
     }
     

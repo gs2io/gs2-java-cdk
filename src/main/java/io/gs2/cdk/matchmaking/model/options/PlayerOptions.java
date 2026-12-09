@@ -24,6 +24,7 @@ import java.util.stream.Collectors;
 public class PlayerOptions {
     public List<Attribute> attributes;
     public List<String> denyUserIds;
+    public String blackListHashes;
     
     public PlayerOptions withAttributes(
         List<Attribute> attributes
@@ -36,6 +37,13 @@ public class PlayerOptions {
         List<String> denyUserIds
     ) {
         this.denyUserIds = denyUserIds;
+        return this;
+    }
+    
+    public PlayerOptions withBlackListHashes(
+        String blackListHashes
+    ) {
+        this.blackListHashes = blackListHashes;
         return this;
     }
 }

@@ -26,6 +26,7 @@ public class Player {
     private String roleName;
     private List<Attribute> attributes = null;
     private List<String> denyUserIds = null;
+    private String blackListHashes = null;
 
     public Player(
         String userId,
@@ -36,6 +37,7 @@ public class Player {
         this.roleName = roleName;
         this.attributes = options.attributes;
         this.denyUserIds = options.denyUserIds;
+        this.blackListHashes = options.blackListHashes;
     }
     public Player(
         String userId,
@@ -61,6 +63,9 @@ public class Player {
         }
         if (this.denyUserIds != null) {
             properties.put("denyUserIds", this.denyUserIds);
+        }
+        if (this.blackListHashes != null) {
+            properties.put("blackListHashes", this.blackListHashes);
         }
 
         return properties;

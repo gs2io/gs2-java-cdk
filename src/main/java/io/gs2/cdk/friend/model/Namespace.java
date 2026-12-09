@@ -40,6 +40,7 @@ public class Namespace extends CdkResource {
     @Deprecated
     private TransactionSetting transactionSetting = null;
     private TransactionSettingV2 transactionSettingV2 = null;
+    private Boolean enableBlackListRestriction = null;
     private ScriptSetting followScript = null;
     private ScriptSetting unfollowScript = null;
     private ScriptSetting sendRequestScript = null;
@@ -70,6 +71,7 @@ public class Namespace extends CdkResource {
         this.description = options.description;
         this.transactionSetting = options.transactionSetting;
         this.transactionSettingV2 = options.transactionSettingV2;
+        this.enableBlackListRestriction = options.enableBlackListRestriction;
         this.followScript = options.followScript;
         this.unfollowScript = options.unfollowScript;
         this.sendRequestScript = options.sendRequestScript;
@@ -133,6 +135,9 @@ public class Namespace extends CdkResource {
         if (this.transactionSettingV2 != null) {
             properties.put("TransactionSettingV2", this.transactionSettingV2.properties(
             ));
+        }
+        if (this.enableBlackListRestriction != null) {
+            properties.put("EnableBlackListRestriction", this.enableBlackListRestriction);
         }
         if (this.followScript != null) {
             properties.put("FollowScript", this.followScript.properties(
