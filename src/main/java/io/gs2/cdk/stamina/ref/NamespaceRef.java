@@ -19,6 +19,7 @@ import io.gs2.cdk.core.func.GetAttr;
 import io.gs2.cdk.core.func.Join;
 import io.gs2.cdk.stamina.ref.StaminaModelRef;
 import io.gs2.cdk.stamina.stampSheet.RecoverStaminaByUserId;
+import io.gs2.cdk.stamina.stampSheet.RecoverStaminaByRateByUserId;
 import io.gs2.cdk.stamina.stampSheet.RaiseMaxValueByUserId;
 import io.gs2.cdk.stamina.stampSheet.SetMaxValueByUserId;
 import io.gs2.cdk.stamina.stampSheet.SetRecoverIntervalByUserId;
@@ -78,6 +79,32 @@ public class NamespaceRef {
             staminaName,
             recoverValue,
             ignoreBuff,
+            "#{userId}"
+        ));
+    }
+
+    public RecoverStaminaByRateByUserId recoverStaminaByRate(
+        String staminaName,
+        Integer recoverRate,
+        String userId
+    ) {
+        return (new RecoverStaminaByRateByUserId(
+            this.namespaceName,
+            staminaName,
+            recoverRate,
+            userId
+        ));
+    }
+
+
+    public RecoverStaminaByRateByUserId recoverStaminaByRate(
+        String staminaName,
+        Integer recoverRate
+    ) {
+        return (new RecoverStaminaByRateByUserId(
+            this.namespaceName,
+            staminaName,
+            recoverRate,
             "#{userId}"
         ));
     }
