@@ -28,6 +28,7 @@ import io.gs2.cdk.experience.stampSheet.AddLevelSyncCapacityByUserId;
 import io.gs2.cdk.experience.stampSheet.SetLevelSyncCapacityByUserId;
 import io.gs2.cdk.experience.stampSheet.SubExperienceByUserId;
 import io.gs2.cdk.experience.stampSheet.SubRankCapByUserId;
+import io.gs2.cdk.experience.stampSheet.DeleteStatusByUserId;
 import io.gs2.cdk.experience.stampSheet.SubLevelSyncCapacityByUserId;
 import io.gs2.cdk.experience.stampSheet.VerifyRankByUserId;
 import io.gs2.cdk.experience.stampSheet.VerifyRankCapByUserId;
@@ -335,6 +336,32 @@ public class NamespaceRef {
             experienceName,
             propertyId,
             rankCapValue,
+            "#{userId}"
+        ));
+    }
+
+    public DeleteStatusByUserId deleteStatus(
+        String experienceName,
+        String propertyId,
+        String userId
+    ) {
+        return (new DeleteStatusByUserId(
+            this.namespaceName,
+            experienceName,
+            propertyId,
+            userId
+        ));
+    }
+
+
+    public DeleteStatusByUserId deleteStatus(
+        String experienceName,
+        String propertyId
+    ) {
+        return (new DeleteStatusByUserId(
+            this.namespaceName,
+            experienceName,
+            propertyId,
             "#{userId}"
         ));
     }
