@@ -35,6 +35,7 @@ public class NamespaceOptions {
     public ScriptSetting passScript;
     public ScriptSetting errorScript;
     public Long lowestStateMachineVersion;
+    public Boolean allowDeleteStatus;
     public LogSetting logSetting;
     
     public NamespaceOptions withDescription(
@@ -90,6 +91,13 @@ public class NamespaceOptions {
         Long lowestStateMachineVersion
     ) {
         this.lowestStateMachineVersion = lowestStateMachineVersion;
+        return this;
+    }
+    
+    public NamespaceOptions withAllowDeleteStatus(
+        Boolean allowDeleteStatus
+    ) {
+        this.allowDeleteStatus = allowDeleteStatus;
         return this;
     }
     
