@@ -29,6 +29,8 @@ public class NamespaceOptions {
     @Deprecated
     public TransactionSetting transactionSetting;
     public TransactionSettingV2 transactionSettingV2;
+    public Boolean enforceOnAllRequests;
+    public String enforcementExemptSecurityPolicyId;
     public ScriptSetting acceptVersionScript;
     public String checkVersionTriggerScriptId;
     public LogSetting logSetting;
@@ -51,6 +53,20 @@ public class NamespaceOptions {
         TransactionSettingV2 transactionSettingV2
     ) {
         this.transactionSettingV2 = transactionSettingV2;
+        return this;
+    }
+    
+    public NamespaceOptions withEnforceOnAllRequests(
+        Boolean enforceOnAllRequests
+    ) {
+        this.enforceOnAllRequests = enforceOnAllRequests;
+        return this;
+    }
+    
+    public NamespaceOptions withEnforcementExemptSecurityPolicyId(
+        String enforcementExemptSecurityPolicyId
+    ) {
+        this.enforcementExemptSecurityPolicyId = enforcementExemptSecurityPolicyId;
         return this;
     }
     

@@ -42,6 +42,8 @@ public class Namespace extends CdkResource {
     @Deprecated
     private TransactionSetting transactionSetting = null;
     private TransactionSettingV2 transactionSettingV2 = null;
+    private Boolean enforceOnAllRequests = null;
+    private String enforcementExemptSecurityPolicyId = null;
     private ScriptSetting acceptVersionScript = null;
     private String checkVersionTriggerScriptId = null;
     private LogSetting logSetting = null;
@@ -62,6 +64,8 @@ public class Namespace extends CdkResource {
         this.description = options.description;
         this.transactionSetting = options.transactionSetting;
         this.transactionSettingV2 = options.transactionSettingV2;
+        this.enforceOnAllRequests = options.enforceOnAllRequests;
+        this.enforcementExemptSecurityPolicyId = options.enforcementExemptSecurityPolicyId;
         this.acceptVersionScript = options.acceptVersionScript;
         this.checkVersionTriggerScriptId = options.checkVersionTriggerScriptId;
         this.logSetting = options.logSetting;
@@ -118,6 +122,12 @@ public class Namespace extends CdkResource {
         }
         if (this.assumeUserId != null) {
             properties.put("AssumeUserId", this.assumeUserId);
+        }
+        if (this.enforceOnAllRequests != null) {
+            properties.put("EnforceOnAllRequests", this.enforceOnAllRequests);
+        }
+        if (this.enforcementExemptSecurityPolicyId != null) {
+            properties.put("EnforcementExemptSecurityPolicyId", this.enforcementExemptSecurityPolicyId);
         }
         if (this.acceptVersionScript != null) {
             properties.put("AcceptVersionScript", this.acceptVersionScript.properties(
