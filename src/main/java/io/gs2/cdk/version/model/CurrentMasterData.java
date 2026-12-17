@@ -18,6 +18,7 @@ package io.gs2.cdk.version.model;
 import io.gs2.cdk.core.model.CdkResource;
 import io.gs2.cdk.core.model.Stack;
 import io.gs2.cdk.version.model.VersionModel;
+import io.gs2.cdk.version.model.MaintenanceModel;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -28,11 +29,13 @@ public class CurrentMasterData extends CdkResource {
     private String version= "2019-10-09";
     private String namespaceName;
     private List<VersionModel> versionModels;
+    private List<MaintenanceModel> maintenanceModels;
 
     public CurrentMasterData(
         Stack stack,
         String namespaceName,
-        List<VersionModel> versionModels
+        List<VersionModel> versionModels,
+        List<MaintenanceModel> maintenanceModels
     ) {
         super(
             "Version_CurrentVersionMaster_" + namespaceName
@@ -40,6 +43,7 @@ public class CurrentMasterData extends CdkResource {
 
         this.namespaceName = namespaceName;
         this.versionModels = versionModels;
+        this.maintenanceModels = maintenanceModels;
         stack.addResource(
             this
         );
@@ -63,6 +67,10 @@ public class CurrentMasterData extends CdkResource {
         settings.put("version", this.version);
         if (this.versionModels != null) {
             settings.put("versionModels", this.versionModels.stream().map(v -> v.properties(
+                    )).collect(Collectors.toList()));
+        }
+        if (this.maintenanceModels != null) {
+            settings.put("maintenanceModels", this.maintenanceModels.stream().map(v -> v.properties(
                     )).collect(Collectors.toList()));
         }
 

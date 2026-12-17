@@ -26,6 +26,7 @@ import io.gs2.cdk.core.model.LogSetting;
 import io.gs2.cdk.version.ref.NamespaceRef;
 import io.gs2.cdk.version.model.CurrentMasterData;
 import io.gs2.cdk.version.model.VersionModel;
+import io.gs2.cdk.version.model.MaintenanceModel;
 
 import io.gs2.cdk.version.model.options.NamespaceOptions;
 
@@ -161,12 +162,14 @@ public class Namespace extends CdkResource {
     }
 
     public Namespace masterData(
-        List<VersionModel> versionModels
+        List<VersionModel> versionModels,
+        List<MaintenanceModel> maintenanceModels
     ) {
         (new CurrentMasterData(
             this.stack,
             this.name,
-            versionModels
+            versionModels,
+            maintenanceModels
         )).addDependsOn(
             this
         );

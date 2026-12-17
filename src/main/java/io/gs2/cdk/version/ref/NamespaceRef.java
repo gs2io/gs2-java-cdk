@@ -18,6 +18,7 @@ package io.gs2.cdk.version.ref;
 import io.gs2.cdk.core.func.GetAttr;
 import io.gs2.cdk.core.func.Join;
 import io.gs2.cdk.version.ref.VersionModelRef;
+import io.gs2.cdk.version.ref.MaintenanceModelRef;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -37,6 +38,15 @@ public class NamespaceRef {
         return (new VersionModelRef(
             this.namespaceName,
             versionName
+        ));
+    }
+
+    public MaintenanceModelRef maintenanceModel(
+        String maintenanceName
+    ) {
+        return (new MaintenanceModelRef(
+            this.namespaceName,
+            maintenanceName
         ));
     }
 
