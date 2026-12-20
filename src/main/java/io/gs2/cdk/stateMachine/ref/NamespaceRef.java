@@ -18,6 +18,7 @@ package io.gs2.cdk.stateMachine.ref;
 import io.gs2.cdk.core.func.GetAttr;
 import io.gs2.cdk.core.func.Join;
 import io.gs2.cdk.stateMachine.stampSheet.StartStateMachineByUserId;
+import io.gs2.cdk.stateMachine.stampSheet.DeleteStatusByUserId;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -53,6 +54,28 @@ public class NamespaceRef {
             this.namespaceName,
             args,
             ttl,
+            "#{userId}"
+        ));
+    }
+
+    public DeleteStatusByUserId deleteStatus(
+        String statusName,
+        String userId
+    ) {
+        return (new DeleteStatusByUserId(
+            this.namespaceName,
+            statusName,
+            userId
+        ));
+    }
+
+
+    public DeleteStatusByUserId deleteStatus(
+        String statusName
+    ) {
+        return (new DeleteStatusByUserId(
+            this.namespaceName,
+            statusName,
             "#{userId}"
         ));
     }

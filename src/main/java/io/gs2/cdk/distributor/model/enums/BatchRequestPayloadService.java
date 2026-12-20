@@ -34,6 +34,7 @@ public enum BatchRequestPayloadService {
     FORMATION,
     FRIEND,
     GATEWAY,
+    GLOBAL_COUNTER,
     GRADE,
     GUARD,
     GUILD,
@@ -102,6 +103,8 @@ public enum BatchRequestPayloadService {
                 return "friend";
             case GATEWAY:
                 return "gateway";
+            case GLOBAL_COUNTER:
+                return "globalCounter";
             case GRADE:
                 return "grade";
             case GUARD:
