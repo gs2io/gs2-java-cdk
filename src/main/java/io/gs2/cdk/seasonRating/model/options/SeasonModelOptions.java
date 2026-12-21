@@ -14,6 +14,7 @@
  * permissions and limitations under the License.
  */
 package io.gs2.cdk.seasonRating.model.options;
+import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.seasonRating.model.TierModel;
 
 import java.util.HashMap;

@@ -20,6 +20,7 @@ import io.gs2.cdk.core.func.Join;
 import io.gs2.cdk.seasonRating.ref.SeasonModelRef;
 import io.gs2.cdk.seasonRating.ref.MatchSessionRef;
 import io.gs2.cdk.seasonRating.ref.VoteRef;
+import io.gs2.cdk.seasonRating.stampSheet.MarkSeasonRewardReceivedByUserId;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -39,6 +40,28 @@ public class NamespaceRef {
         return (new SeasonModelRef(
             this.namespaceName,
             seasonName
+        ));
+    }
+
+    public MarkSeasonRewardReceivedByUserId markSeasonRewardReceived(
+        String seasonName,
+        String userId
+    ) {
+        return (new MarkSeasonRewardReceivedByUserId(
+            this.namespaceName,
+            seasonName,
+            userId
+        ));
+    }
+
+
+    public MarkSeasonRewardReceivedByUserId markSeasonRewardReceived(
+        String seasonName
+    ) {
+        return (new MarkSeasonRewardReceivedByUserId(
+            this.namespaceName,
+            seasonName,
+            "#{userId}"
         ));
     }
 

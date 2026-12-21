@@ -14,6 +14,7 @@
  * permissions and limitations under the License.
  */
 package io.gs2.cdk.seasonRating.model.options;
+import io.gs2.cdk.core.model.AcquireAction;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,11 +23,19 @@ import java.util.stream.Collectors;
 
 public class TierModelOptions {
     public String metadata;
+    public List<AcquireAction> rewardAcquireActions;
     
     public TierModelOptions withMetadata(
         String metadata
     ) {
         this.metadata = metadata;
+        return this;
+    }
+    
+    public TierModelOptions withRewardAcquireActions(
+        List<AcquireAction> rewardAcquireActions
+    ) {
+        this.rewardAcquireActions = rewardAcquireActions;
         return this;
     }
 }

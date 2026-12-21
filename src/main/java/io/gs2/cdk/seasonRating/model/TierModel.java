@@ -14,6 +14,7 @@
  * permissions and limitations under the License.
  */
 package io.gs2.cdk.seasonRating.model;
+import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.seasonRating.model.options.TierModelOptions;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,6 +27,7 @@ public class TierModel {
     private Integer minimumChangePoint;
     private Integer maximumChangePoint;
     private String metadata = null;
+    private List<AcquireAction> rewardAcquireActions = null;
 
     public TierModel(
         Integer raiseRankBonus,
@@ -39,6 +41,7 @@ public class TierModel {
         this.minimumChangePoint = minimumChangePoint;
         this.maximumChangePoint = maximumChangePoint;
         this.metadata = options.metadata;
+        this.rewardAcquireActions = options.rewardAcquireActions;
     }
     public TierModel(
         Integer raiseRankBonus,
@@ -70,6 +73,10 @@ public class TierModel {
         }
         if (this.maximumChangePoint != null) {
             properties.put("maximumChangePoint", this.maximumChangePoint);
+        }
+        if (this.rewardAcquireActions != null) {
+            properties.put("rewardAcquireActions", this.rewardAcquireActions.stream().map(v -> v.properties(
+                    )).collect(Collectors.toList()));
         }
 
         return properties;
