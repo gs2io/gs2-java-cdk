@@ -14,6 +14,7 @@
  * permissions and limitations under the License.
  */
 package io.gs2.cdk.serialKey.model;
+import io.gs2.cdk.core.model.AcquireAction;
 import io.gs2.cdk.serialKey.model.options.CampaignModelOptions;
 import java.util.HashMap;
 import java.util.Map;
@@ -24,6 +25,7 @@ public class CampaignModel {
     private String name;
     private Boolean enableCampaignCode;
     private String metadata = null;
+    private List<AcquireAction> acquireActions = null;
 
     public CampaignModel(
         String name,
@@ -33,6 +35,7 @@ public class CampaignModel {
         this.name = name;
         this.enableCampaignCode = enableCampaignCode;
         this.metadata = options.metadata;
+        this.acquireActions = options.acquireActions;
     }
     public CampaignModel(
         String name,
@@ -54,6 +57,10 @@ public class CampaignModel {
         }
         if (this.enableCampaignCode != null) {
             properties.put("enableCampaignCode", this.enableCampaignCode);
+        }
+        if (this.acquireActions != null) {
+            properties.put("acquireActions", this.acquireActions.stream().map(v -> v.properties(
+                    )).collect(Collectors.toList()));
         }
 
         return properties;
