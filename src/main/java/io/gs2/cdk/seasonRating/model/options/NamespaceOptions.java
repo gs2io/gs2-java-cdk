@@ -16,6 +16,7 @@
 package io.gs2.cdk.seasonRating.model.options;
 import io.gs2.cdk.core.model.TransactionSetting;
 import io.gs2.cdk.seasonRating.model.TransactionSettingV2;
+import io.gs2.cdk.core.model.NotificationSetting;
 import io.gs2.cdk.core.model.LogSetting;
 
 import java.util.HashMap;
@@ -28,6 +29,7 @@ public class NamespaceOptions {
     @Deprecated
     public TransactionSetting transactionSetting;
     public TransactionSettingV2 transactionSettingV2;
+    public NotificationSetting changeRatingNotification;
     public LogSetting logSetting;
     
     public NamespaceOptions withDescription(
@@ -48,6 +50,13 @@ public class NamespaceOptions {
         TransactionSettingV2 transactionSettingV2
     ) {
         this.transactionSettingV2 = transactionSettingV2;
+        return this;
+    }
+    
+    public NamespaceOptions withChangeRatingNotification(
+        NotificationSetting changeRatingNotification
+    ) {
+        this.changeRatingNotification = changeRatingNotification;
         return this;
     }
     
