@@ -16,6 +16,7 @@
 package io.gs2.cdk.ranking2.model.options;
 import io.gs2.cdk.core.model.TransactionSetting;
 import io.gs2.cdk.ranking2.model.TransactionSettingV2;
+import io.gs2.cdk.core.model.ScriptSetting;
 import io.gs2.cdk.core.model.LogSetting;
 
 import java.util.HashMap;
@@ -28,6 +29,9 @@ public class NamespaceOptions {
     @Deprecated
     public TransactionSetting transactionSetting;
     public TransactionSettingV2 transactionSettingV2;
+    public ScriptSetting putGlobalRankingScoreScript;
+    public ScriptSetting putClusterRankingScoreScript;
+    public ScriptSetting putSubscribeRankingScoreScript;
     public LogSetting logSetting;
     
     public NamespaceOptions withDescription(
@@ -48,6 +52,27 @@ public class NamespaceOptions {
         TransactionSettingV2 transactionSettingV2
     ) {
         this.transactionSettingV2 = transactionSettingV2;
+        return this;
+    }
+    
+    public NamespaceOptions withPutGlobalRankingScoreScript(
+        ScriptSetting putGlobalRankingScoreScript
+    ) {
+        this.putGlobalRankingScoreScript = putGlobalRankingScoreScript;
+        return this;
+    }
+    
+    public NamespaceOptions withPutClusterRankingScoreScript(
+        ScriptSetting putClusterRankingScoreScript
+    ) {
+        this.putClusterRankingScoreScript = putClusterRankingScoreScript;
+        return this;
+    }
+    
+    public NamespaceOptions withPutSubscribeRankingScoreScript(
+        ScriptSetting putSubscribeRankingScoreScript
+    ) {
+        this.putSubscribeRankingScoreScript = putSubscribeRankingScoreScript;
         return this;
     }
     
