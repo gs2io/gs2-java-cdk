@@ -88,19 +88,23 @@ public class NamespaceRef {
     }
 
     public DeleteProgressByUserId deleteProgress(
+        String progressName,
         String userId
     ) {
         return (new DeleteProgressByUserId(
             this.namespaceName,
+            progressName,
             userId
         ));
     }
 
 
     public DeleteProgressByUserId deleteProgress(
+        String progressName
     ) {
         return (new DeleteProgressByUserId(
             this.namespaceName,
+            progressName,
             "#{userId}"
         ));
     }

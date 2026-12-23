@@ -28,6 +28,7 @@ public class DeleteProgressByUserId extends ConsumeAction {
 
     public DeleteProgressByUserId(
         String namespaceName,
+        String transactionId,
         String userId
     ) {
         super(
@@ -35,6 +36,7 @@ public class DeleteProgressByUserId extends ConsumeAction {
             new HashMap<>() {
                 {
                     put("namespaceName", namespaceName);
+                    put("transactionId", transactionId);
                     put("userId", userId);
                 }
             }
