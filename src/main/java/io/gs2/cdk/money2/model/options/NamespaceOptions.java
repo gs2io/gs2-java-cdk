@@ -39,6 +39,7 @@ public class NamespaceOptions {
     public String renewScript;
     public String unsubscribeScript;
     public ScriptSetting takeOverScript;
+    public String refundScript;
     public NotificationSetting changeSubscriptionStatusNotification;
     public LogSetting logSetting;
     
@@ -109,6 +110,13 @@ public class NamespaceOptions {
         ScriptSetting takeOverScript
     ) {
         this.takeOverScript = takeOverScript;
+        return this;
+    }
+    
+    public NamespaceOptions withRefundScript(
+        String refundScript
+    ) {
+        this.refundScript = refundScript;
         return this;
     }
     

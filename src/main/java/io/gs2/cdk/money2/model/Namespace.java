@@ -55,6 +55,7 @@ public class Namespace extends CdkResource {
     private String renewScript = null;
     private String unsubscribeScript = null;
     private ScriptSetting takeOverScript = null;
+    private String refundScript = null;
     private NotificationSetting changeSubscriptionStatusNotification = null;
     private LogSetting logSetting = null;
 
@@ -85,6 +86,7 @@ public class Namespace extends CdkResource {
         this.renewScript = options.renewScript;
         this.unsubscribeScript = options.unsubscribeScript;
         this.takeOverScript = options.takeOverScript;
+        this.refundScript = options.refundScript;
         this.changeSubscriptionStatusNotification = options.changeSubscriptionStatusNotification;
         this.logSetting = options.logSetting;
         stack.addResource(
@@ -176,6 +178,9 @@ public class Namespace extends CdkResource {
         if (this.takeOverScript != null) {
             properties.put("TakeOverScript", this.takeOverScript.properties(
             ));
+        }
+        if (this.refundScript != null) {
+            properties.put("RefundScript", this.refundScript);
         }
         if (this.changeSubscriptionStatusNotification != null) {
             properties.put("ChangeSubscriptionStatusNotification", this.changeSubscriptionStatusNotification.properties(
