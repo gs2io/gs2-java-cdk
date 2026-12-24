@@ -20,6 +20,7 @@ import io.gs2.cdk.money2.model.options.StoreSubscriptionContentModelOptions;
 import io.gs2.cdk.money2.model.options.StoreSubscriptionContentModelTriggerExtendModeIsJustOptions;
 import io.gs2.cdk.money2.model.options.StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions;
 import io.gs2.cdk.money2.model.enums.StoreSubscriptionContentModelTriggerExtendMode;
+import io.gs2.cdk.money2.model.enums.StoreSubscriptionContentModelTriggerStartMode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
@@ -30,6 +31,7 @@ public class StoreSubscriptionContentModel {
     private String scheduleNamespaceId;
     private String triggerName;
     private StoreSubscriptionContentModelTriggerExtendMode triggerExtendMode;
+    private StoreSubscriptionContentModelTriggerStartMode triggerStartMode;
     private Integer reallocateSpanDays;
     private String metadata = null;
     private Integer rollupHour = null;
@@ -41,6 +43,7 @@ public class StoreSubscriptionContentModel {
         String scheduleNamespaceId,
         String triggerName,
         StoreSubscriptionContentModelTriggerExtendMode triggerExtendMode,
+        StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
         Integer reallocateSpanDays,
         StoreSubscriptionContentModelOptions options
     ) {
@@ -48,6 +51,7 @@ public class StoreSubscriptionContentModel {
         this.scheduleNamespaceId = scheduleNamespaceId;
         this.triggerName = triggerName;
         this.triggerExtendMode = triggerExtendMode;
+        this.triggerStartMode = triggerStartMode;
         this.reallocateSpanDays = reallocateSpanDays;
         this.metadata = options.metadata;
         this.rollupHour = options.rollupHour;
@@ -59,12 +63,14 @@ public class StoreSubscriptionContentModel {
         String scheduleNamespaceId,
         String triggerName,
         StoreSubscriptionContentModelTriggerExtendMode triggerExtendMode,
+        StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
         Integer reallocateSpanDays
     ) {
         this.name = name;
         this.scheduleNamespaceId = scheduleNamespaceId;
         this.triggerName = triggerName;
         this.triggerExtendMode = triggerExtendMode;
+        this.triggerStartMode = triggerStartMode;
         this.reallocateSpanDays = reallocateSpanDays;
     }
 
@@ -72,6 +78,7 @@ public class StoreSubscriptionContentModel {
         String name,
         String scheduleNamespaceId,
         String triggerName,
+        StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
         Integer reallocateSpanDays,
         StoreSubscriptionContentModelTriggerExtendModeIsJustOptions options
     ) {
@@ -80,6 +87,7 @@ public class StoreSubscriptionContentModel {
             scheduleNamespaceId,
             triggerName,
             StoreSubscriptionContentModelTriggerExtendMode.JUST,
+            triggerStartMode,
             reallocateSpanDays,
             new StoreSubscriptionContentModelOptions()
                 .withMetadata(options.metadata)
@@ -93,6 +101,7 @@ public class StoreSubscriptionContentModel {
         String name,
         String scheduleNamespaceId,
         String triggerName,
+        StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
         Integer reallocateSpanDays
     ) {
         return (new StoreSubscriptionContentModel(
@@ -100,6 +109,7 @@ public class StoreSubscriptionContentModel {
             scheduleNamespaceId,
             triggerName,
             StoreSubscriptionContentModelTriggerExtendMode.JUST,
+            triggerStartMode,
             reallocateSpanDays
         ));
     }
@@ -108,6 +118,7 @@ public class StoreSubscriptionContentModel {
         String name,
         String scheduleNamespaceId,
         String triggerName,
+        StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
         Integer reallocateSpanDays,
         Integer rollupHour,
         StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions options
@@ -117,6 +128,7 @@ public class StoreSubscriptionContentModel {
             scheduleNamespaceId,
             triggerName,
             StoreSubscriptionContentModelTriggerExtendMode.ROLLUP_HOUR,
+            triggerStartMode,
             reallocateSpanDays,
             new StoreSubscriptionContentModelOptions()
                 .withRollupHour(rollupHour)
@@ -131,6 +143,7 @@ public class StoreSubscriptionContentModel {
         String name,
         String scheduleNamespaceId,
         String triggerName,
+        StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
         Integer reallocateSpanDays,
         Integer rollupHour
     ) {
@@ -139,6 +152,7 @@ public class StoreSubscriptionContentModel {
             scheduleNamespaceId,
             triggerName,
             StoreSubscriptionContentModelTriggerExtendMode.ROLLUP_HOUR,
+            triggerStartMode,
             reallocateSpanDays
         ));
     }
@@ -165,6 +179,10 @@ public class StoreSubscriptionContentModel {
         }
         if (this.rollupHour != null) {
             properties.put("rollupHour", this.rollupHour);
+        }
+        if (this.triggerStartMode != null) {
+            properties.put("triggerStartMode", this.triggerStartMode.toString(
+            ));
         }
         if (this.reallocateSpanDays != null) {
             properties.put("reallocateSpanDays", this.reallocateSpanDays);

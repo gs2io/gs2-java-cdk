@@ -17,6 +17,7 @@ package io.gs2.cdk.money2.model.options;
 import io.gs2.cdk.money2.model.AppleAppStoreSubscriptionContent;
 import io.gs2.cdk.money2.model.GooglePlaySubscriptionContent;
 import io.gs2.cdk.money2.model.enums.StoreSubscriptionContentModelTriggerExtendMode;
+import io.gs2.cdk.money2.model.enums.StoreSubscriptionContentModelTriggerStartMode;
 
 import java.util.HashMap;
 import java.util.Map;
