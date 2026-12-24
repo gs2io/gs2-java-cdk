@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class OpenIdConnectSettingOptions {
+    public List<String> allowedClientIds;
     public String clientSecret;
     public String appleTeamId;
     public String appleKeyId;
@@ -29,6 +30,13 @@ public class OpenIdConnectSettingOptions {
     public String doneEndpointUrl;
     public List<ScopeValue> additionalScopeValues;
     public List<String> additionalReturnValues;
+    
+    public OpenIdConnectSettingOptions withAllowedClientIds(
+        List<String> allowedClientIds
+    ) {
+        this.allowedClientIds = allowedClientIds;
+        return this;
+    }
     
     public OpenIdConnectSettingOptions withClientSecret(
         String clientSecret

@@ -24,6 +24,7 @@ import java.util.stream.Collectors;
 public class OpenIdConnectSetting {
     private String configurationPath;
     private String clientId;
+    private List<String> allowedClientIds = null;
     private String clientSecret = null;
     private String appleTeamId = null;
     private String appleKeyId = null;
@@ -39,6 +40,7 @@ public class OpenIdConnectSetting {
     ) {
         this.configurationPath = configurationPath;
         this.clientId = clientId;
+        this.allowedClientIds = options.allowedClientIds;
         this.clientSecret = options.clientSecret;
         this.appleTeamId = options.appleTeamId;
         this.appleKeyId = options.appleKeyId;
@@ -64,6 +66,9 @@ public class OpenIdConnectSetting {
         }
         if (this.clientId != null) {
             properties.put("clientId", this.clientId);
+        }
+        if (this.allowedClientIds != null) {
+            properties.put("allowedClientIds", this.allowedClientIds);
         }
         if (this.clientSecret != null) {
             properties.put("clientSecret", this.clientSecret);

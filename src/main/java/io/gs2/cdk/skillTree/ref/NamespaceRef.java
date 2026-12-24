@@ -76,22 +76,26 @@ public class NamespaceRef {
 
     public MarkResetByUserId markReset(
         String propertyId,
+        Long expectedRevision,
         String userId
     ) {
         return (new MarkResetByUserId(
             this.namespaceName,
             propertyId,
+            expectedRevision,
             userId
         ));
     }
 
 
     public MarkResetByUserId markReset(
-        String propertyId
+        String propertyId,
+        Long expectedRevision
     ) {
         return (new MarkResetByUserId(
             this.namespaceName,
             propertyId,
+            expectedRevision,
             "#{userId}"
         ));
     }

@@ -26,6 +26,7 @@ public class AccountDeletionSetting {
     private Integer gracePeriodMinutes;
     private AccountDeletionSettingLoginDuringGracePeriod loginDuringGracePeriod;
     private AccountDeletionSettingCleanUserDataScope cleanUserDataScope;
+    private Boolean allowImmediateDeletion = null;
 
     public AccountDeletionSetting(
         Integer gracePeriodMinutes,
@@ -36,6 +37,7 @@ public class AccountDeletionSetting {
         this.gracePeriodMinutes = gracePeriodMinutes;
         this.loginDuringGracePeriod = loginDuringGracePeriod;
         this.cleanUserDataScope = cleanUserDataScope;
+        this.allowImmediateDeletion = options.allowImmediateDeletion;
     }
     public AccountDeletionSetting(
         Integer gracePeriodMinutes,
@@ -61,6 +63,9 @@ public class AccountDeletionSetting {
         if (this.cleanUserDataScope != null) {
             properties.put("cleanUserDataScope", this.cleanUserDataScope.toString(
             ));
+        }
+        if (this.allowImmediateDeletion != null) {
+            properties.put("allowImmediateDeletion", this.allowImmediateDeletion);
         }
 
         return properties;

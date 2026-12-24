@@ -23,5 +23,13 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class AccountDeletionSettingOptions {
+    public Boolean allowImmediateDeletion;
+    
+    public AccountDeletionSettingOptions withAllowImmediateDeletion(
+        Boolean allowImmediateDeletion
+    ) {
+        this.allowImmediateDeletion = allowImmediateDeletion;
+        return this;
+    }
 }
 

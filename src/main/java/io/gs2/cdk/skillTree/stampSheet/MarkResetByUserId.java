@@ -29,6 +29,7 @@ public class MarkResetByUserId extends ConsumeAction {
     public MarkResetByUserId(
         String namespaceName,
         String propertyId,
+        Long expectedRevision,
         String userId
     ) {
         super(
@@ -37,6 +38,7 @@ public class MarkResetByUserId extends ConsumeAction {
                 {
                     put("namespaceName", namespaceName);
                     put("propertyId", propertyId);
+                    put("expectedRevision", expectedRevision);
                     put("userId", userId);
                 }
             }

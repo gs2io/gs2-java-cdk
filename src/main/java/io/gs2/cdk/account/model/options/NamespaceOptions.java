@@ -18,6 +18,7 @@ import io.gs2.cdk.core.model.TransactionSetting;
 import io.gs2.cdk.account.model.TransactionSettingV2;
 import io.gs2.cdk.core.model.ScriptSetting;
 import io.gs2.cdk.account.model.AccountDeletionSetting;
+import io.gs2.cdk.account.model.RevocationSetting;
 import io.gs2.cdk.core.model.LogSetting;
 
 import java.util.HashMap;
@@ -42,6 +43,7 @@ public class NamespaceOptions {
     public ScriptSetting requestDeletionScript;
     public ScriptSetting cancelDeletionScript;
     public ScriptSetting executeDeletionScript;
+    public RevocationSetting revocationSetting;
     public LogSetting logSetting;
     
     public NamespaceOptions withDescription(
@@ -146,6 +148,13 @@ public class NamespaceOptions {
         ScriptSetting executeDeletionScript
     ) {
         this.executeDeletionScript = executeDeletionScript;
+        return this;
+    }
+    
+    public NamespaceOptions withRevocationSetting(
+        RevocationSetting revocationSetting
+    ) {
+        this.revocationSetting = revocationSetting;
         return this;
     }
     
