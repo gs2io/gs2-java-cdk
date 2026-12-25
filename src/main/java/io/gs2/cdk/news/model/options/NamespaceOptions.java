@@ -23,12 +23,20 @@ import java.util.stream.Collectors;
 
 public class NamespaceOptions {
     public String description;
+    public Integer maxPatternCount;
     public LogSetting logSetting;
     
     public NamespaceOptions withDescription(
         String description
     ) {
         this.description = description;
+        return this;
+    }
+    
+    public NamespaceOptions withMaxPatternCount(
+        Integer maxPatternCount
+    ) {
+        this.maxPatternCount = maxPatternCount;
         return this;
     }
     

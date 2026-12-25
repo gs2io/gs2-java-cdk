@@ -33,6 +33,7 @@ public class Namespace extends CdkResource {
     private Stack stack;
     private String name;
     private String description = null;
+    private Integer maxPatternCount = null;
     private LogSetting logSetting = null;
 
     public Namespace(
@@ -47,6 +48,7 @@ public class Namespace extends CdkResource {
         this.stack = stack;
         this.name = name;
         this.description = options.description;
+        this.maxPatternCount = options.maxPatternCount;
         this.logSetting = options.logSetting;
         stack.addResource(
             this
@@ -88,6 +90,9 @@ public class Namespace extends CdkResource {
         }
         if (this.description != null) {
             properties.put("Description", this.description);
+        }
+        if (this.maxPatternCount != null) {
+            properties.put("MaxPatternCount", this.maxPatternCount);
         }
         if (this.logSetting != null) {
             properties.put("LogSetting", this.logSetting.properties(
