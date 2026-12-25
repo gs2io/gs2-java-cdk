@@ -20,6 +20,7 @@ import io.gs2.cdk.core.model.VerifyAction;
 import io.gs2.cdk.core.model.ConsumeAction;
 import io.gs2.cdk.loginReward.model.enums.BonusModelMode;
 import io.gs2.cdk.loginReward.model.enums.BonusModelRepeat;
+import io.gs2.cdk.loginReward.model.enums.BonusModelResetOnMissedDay;
 import io.gs2.cdk.loginReward.model.enums.BonusModelMissedReceiveRelief;
 
 import java.util.HashMap;
@@ -32,6 +33,7 @@ public class BonusModelOptions {
     public String periodEventId;
     public Integer resetHour;
     public BonusModelRepeat repeat;
+    public BonusModelResetOnMissedDay resetOnMissedDay;
     public List<Reward> rewards;
     public List<VerifyAction> missedReceiveReliefVerifyActions;
     public List<ConsumeAction> missedReceiveReliefConsumeActions;
@@ -61,6 +63,13 @@ public class BonusModelOptions {
         BonusModelRepeat repeat
     ) {
         this.repeat = repeat;
+        return this;
+    }
+    
+    public BonusModelOptions withResetOnMissedDay(
+        BonusModelResetOnMissedDay resetOnMissedDay
+    ) {
+        this.resetOnMissedDay = resetOnMissedDay;
         return this;
     }
     

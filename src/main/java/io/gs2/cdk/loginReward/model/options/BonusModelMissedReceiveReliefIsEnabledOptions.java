@@ -20,6 +20,7 @@ import io.gs2.cdk.core.model.VerifyAction;
 import io.gs2.cdk.core.model.ConsumeAction;
 import io.gs2.cdk.loginReward.model.enums.BonusModelMode;
 import io.gs2.cdk.loginReward.model.enums.BonusModelRepeat;
+import io.gs2.cdk.loginReward.model.enums.BonusModelResetOnMissedDay;
 import io.gs2.cdk.loginReward.model.enums.BonusModelMissedReceiveRelief;
 
 import java.util.HashMap;

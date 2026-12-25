@@ -25,6 +25,7 @@ import io.gs2.cdk.loginReward.model.options.BonusModelMissedReceiveReliefIsEnabl
 import io.gs2.cdk.loginReward.model.options.BonusModelMissedReceiveReliefIsDisabledOptions;
 import io.gs2.cdk.loginReward.model.enums.BonusModelMode;
 import io.gs2.cdk.loginReward.model.enums.BonusModelRepeat;
+import io.gs2.cdk.loginReward.model.enums.BonusModelResetOnMissedDay;
 import io.gs2.cdk.loginReward.model.enums.BonusModelMissedReceiveRelief;
 import java.util.HashMap;
 import java.util.Map;
@@ -39,6 +40,7 @@ public class BonusModel {
     private String periodEventId = null;
     private Integer resetHour = null;
     private BonusModelRepeat repeat = null;
+    private BonusModelResetOnMissedDay resetOnMissedDay = null;
     private List<Reward> rewards = null;
     private List<VerifyAction> missedReceiveReliefVerifyActions = null;
     private List<ConsumeAction> missedReceiveReliefConsumeActions = null;
@@ -56,6 +58,7 @@ public class BonusModel {
         this.periodEventId = options.periodEventId;
         this.resetHour = options.resetHour;
         this.repeat = options.repeat;
+        this.resetOnMissedDay = options.resetOnMissedDay;
         this.rewards = options.rewards;
         this.missedReceiveReliefVerifyActions = options.missedReceiveReliefVerifyActions;
         this.missedReceiveReliefConsumeActions = options.missedReceiveReliefConsumeActions;
@@ -104,6 +107,7 @@ public class BonusModel {
         String name,
         BonusModelMissedReceiveRelief missedReceiveRelief,
         BonusModelRepeat repeat,
+        BonusModelResetOnMissedDay resetOnMissedDay,
         BonusModelModeIsStreamingOptions options
     ) {
         return (new BonusModel(
@@ -112,6 +116,7 @@ public class BonusModel {
             missedReceiveRelief,
             new BonusModelOptions()
                 .withRepeat(repeat)
+                .withResetOnMissedDay(resetOnMissedDay)
                 .withMetadata(options.metadata)
                 .withPeriodEventId(options.periodEventId)
                 .withRewards(options.rewards)
@@ -124,7 +129,8 @@ public class BonusModel {
     public static BonusModel modeIsStreaming(
         String name,
         BonusModelMissedReceiveRelief missedReceiveRelief,
-        BonusModelRepeat repeat
+        BonusModelRepeat repeat,
+        BonusModelResetOnMissedDay resetOnMissedDay
     ) {
         return (new BonusModel(
             name,
@@ -215,6 +221,10 @@ public class BonusModel {
         }
         if (this.repeat != null) {
             properties.put("repeat", this.repeat.toString(
+            ));
+        }
+        if (this.resetOnMissedDay != null) {
+            properties.put("resetOnMissedDay", this.resetOnMissedDay.toString(
             ));
         }
         if (this.rewards != null) {
